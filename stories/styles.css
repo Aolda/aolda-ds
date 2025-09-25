@@ -1,0 +1,6 @@
+@import "../styles.css";
+@import "tailwindcss";
+
+@source "../src";
+@source "./";
+
