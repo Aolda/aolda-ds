@@ -60,7 +60,17 @@ async function generate() {
       withDynamicSize
     );
 
-    const component = `import type { SVGProps } from 'react';\n\nexport type IconProps = SVGProps<SVGSVGElement> & { size?: number };\n\nconst ${componentName} = ({ size, ...props }: IconProps) => (\n  ${recolored}\n);\n\nexport default ${componentName};\n`;
+    // Convert attributes to React/JSX friendly names
+    const reactified = recolored
+      .replace(/stroke-width=/g, 'strokeWidth=')
+      .replace(/stroke-linecap=/g, 'strokeLinecap=')
+      .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
+      .replace(/fill-rule=/g, 'fillRule=')
+      .replace(/clip-rule=/g, 'clipRule=')
+      .replace(/stroke-d=/g, 'd=')
+      .replace(/\sclass=/g, ' className=');
+
+    const component = `import type { SVGProps } from 'react';\n\nexport type IconProps = SVGProps<SVGSVGElement> & { size?: number };\n\nconst ${componentName} = ({ size, ...props }: IconProps) => (\n  ${reactified}\n);\n\nexport default ${componentName};\n`;
 
     await fs.outputFile(path.join(OUT, `${componentName}.tsx`), component, 'utf8');
     exports.push(`export { default as ${componentName} } from './react/${componentName}';`);
@@ -74,4 +84,3 @@ generate().catch((error) => {
   console.error(error);
   process.exit(1);
 });
-
