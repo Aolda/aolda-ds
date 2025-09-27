@@ -7,6 +7,12 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   target: 'es2021',
-  external: ['react', 'react-dom'],
+  external: [
+    'react',
+    'react-dom',
+    '@radix-ui/react-slot',
+    'class-variance-authority',
+    'clsx',
+    'tailwind-merge',
+  ],
 })
-
