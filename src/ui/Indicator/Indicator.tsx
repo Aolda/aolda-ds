@@ -89,7 +89,7 @@ const Indicator: React.FC<IndicatorProps> = ({
                   {step.status === 'completed' ? (
                     <Icon name="check" size={24} className="text-white" />
                   ) : step.status === 'current' ? (
-                    <Icon name="loading-spinner" size={24} className="text-primary-600" style={{ animation: 'spin 2s linear infinite' }} />
+                    <Icon name="loading-spinner" size={24} className="text-primary-600 animate-spin origin-center [animation-duration:2s]" />
                   ) : null}
                 </div>
               </div>
