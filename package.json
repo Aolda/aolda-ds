@@ -33,6 +33,7 @@
     "build-storybook": "storybook build",
     "icons:build": "node scripts/generate-icons.js",
     "prepublishOnly": "pnpm run build",
+    "prepare": "husky install",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --check .",
@@ -65,6 +66,8 @@
     "eslint-plugin-import": "^2.30.0",
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.1.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.3.0",
     "@vitejs/plugin-react": "^4.4.1",
     "fs-extra": "^11.2.0",
     "prettier": "^3.4.2",
@@ -78,5 +81,12 @@
     "vite": "^6.3.5",
     "@svgr/core": "^8.1.0",
     "fast-glob": "^3.3.2"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx}": [
+      "pnpm exec eslint --fix --cache",
+      "pnpm exec prettier --write"
+    ],
+    "*.{css,md,json,mdx}": "pnpm exec prettier --write"
   }
 }
