@@ -2,49 +2,40 @@ import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 
-const labelVariants = cva(
-  'inline-flex items-center justify-center transition-colors cursor-pointer select-none leading-none',
-  {
-    variants: {
-      variant: {
-        'black': 'bg-base-black text-white hover:bg-grayscale-400',
-        'grayscale': 'bg-grayscale-600 text-white hover:bg-grayscale-700',
-        'grayscale-outlined': 'bg-grayscale-200 text-grayscale-600 border border-grayscale-600 hover:bg-grayscale-300',
-        'primary-outlined': 'bg-primary-50 text-primary-600 border border-primary-600 hover:bg-primary-100',
-        
-        'positive': 'bg-[#F1FDF1] text-status-positive border border-status-positive hover:bg-[#DBF6DB]',
-        'warning': 'bg-[#FDF7F1] text-status-warning border border-status-warning hover:bg-[#FEF0E0]',
-        'negative': 'bg-[#FDF6F1] text-status-negative border border-status-negative hover:bg-[#F9DDDD]',
-        
-        'positive-dashed': 'bg-[#F1FDF1] text-status-positive border border-dashed border-status-positive hover:bg-[#DBF6DB]',
-        'warning-dashed': 'bg-[#FDF7F1] text-status-warning border border-dashed border-status-warning hover:bg-[#FEF0E0]',
-        'negative-dashed': 'bg-[#FDF6F1] text-status-negative border border-dashed border-status-negative hover:bg-[#F9DDDD]',
-      },
-      size: {
-        large: 'text-title-h4 rounded-lg gap-2',
-        small: 'text-title-h5 rounded-lg gap-2', 
-      },
-      iconPosition: {
-        left: 'flex-row',
-        right: 'flex-row-reverse',
-      },
-      rounded: {
-        false: '',
-        true: 'rounded-full',
-      },
+const labelVariants = cva('aolda-label', {
+  variants: {
+    variant: {
+      black: 'aolda-label--variant-black',
+      grayscale: 'aolda-label--variant-grayscale',
+      'grayscale-outlined': 'aolda-label--variant-grayscale-outlined',
+      'primary-outlined': 'aolda-label--variant-primary-outlined',
+      positive: 'aolda-label--variant-positive',
+      warning: 'aolda-label--variant-warning',
+      negative: 'aolda-label--variant-negative',
+      'positive-dashed': 'aolda-label--variant-positive-dashed',
+      'warning-dashed': 'aolda-label--variant-warning-dashed',
+      'negative-dashed': 'aolda-label--variant-negative-dashed',
     },
-    compoundVariants: [
-      { size: 'large', class: 'px-4 py-3' },
-      { size: 'small', class: 'px-4 py-[7px]' },
-    ],
-    defaultVariants: {
-      variant: 'black',
-      size: 'large',
-      iconPosition: 'left',
-      rounded: false,
+    size: {
+      large: 'aolda-label--size-large',
+      small: 'aolda-label--size-small',
     },
-  }
-);
+    iconPosition: {
+      left: '',
+      right: 'aolda-label--icon-right',
+    },
+    rounded: {
+      false: '',
+      true: 'aolda-label--rounded',
+    },
+  },
+  defaultVariants: {
+    variant: 'black',
+    size: 'large',
+    iconPosition: 'left',
+    rounded: false,
+  },
+});
 
 export interface LabelProps
   extends React.LabelHTMLAttributes<HTMLLabelElement>,
@@ -78,13 +69,9 @@ const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
         {...props}
       >
         {icon && (
-          <span 
-            className="flex items-center justify-center"
-            style={{ 
-              width: iconSize, 
-              height: iconSize,
-              lineHeight: 1
-            }}
+          <span
+            className="aolda-label__icon"
+            style={{ width: iconSize, height: iconSize, lineHeight: 1 }}
           >
             {icon}
           </span>

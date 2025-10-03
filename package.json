@@ -1,6 +1,6 @@
 {
   "name": "@aolda/ui",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "license": "MIT",
   "sideEffects": [
     "./styles.css"
@@ -18,11 +18,16 @@
       "import": "./dist/index.mjs",
       "require": "./dist/index.js"
     },
-    "./styles.css": "./styles.css"
+    "./styles.css": "./styles.css",
+    "./tailwind": {
+      "types": "./dist/tailwind/plugin.d.ts",
+      "import": "./dist/tailwind/plugin.mjs",
+      "require": "./dist/tailwind/plugin.js"
+    }
   },
   "scripts": {
-    "build": "tsup",
-    "dev": "tsup --watch",
+    "build": "node scripts/build-component-css.js && tsup",
+    "dev": "node scripts/build-component-css.js && tsup --watch",
     "type-check": "tsc --noEmit",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
