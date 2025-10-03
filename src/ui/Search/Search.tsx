@@ -4,29 +4,22 @@ import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 import { Button } from '../Button/Button';
 
-const searchVariants = cva(
-  'flex items-center bg-white border border-grayscale-300 rounded-lg transition-colors focus-within:border-primary-600',
-);
+const searchVariants = cva('aolda-search');
 
-const searchInputVariants = cva(
-  'flex-1 text-content-c4 text-grayscale-600 bg-transparent border-0 outline-none placeholder:text-grayscale-600',
-  {
-    variants: {
-      variant: {
-        'simple': 'px-4 py-3',
-        'icon-only': '',
-        'with-dropdown': 'px-4 py-3',
-      },
+const searchInputVariants = cva('aolda-search__input', {
+  variants: {
+    variant: {
+      simple: '',
+      'icon-only': '',
+      'with-dropdown': '',
     },
-    defaultVariants: {
-      variant: 'simple',
-    },
-  }
-);
+  },
+  defaultVariants: {
+    variant: 'simple',
+  },
+});
 
-const dropdownVariants = cva(
-  'text-content-c4 text-grayscale-600 px-4 py-3 border-r border-primary-600 flex items-center gap-2 cursor-pointer bg-transparent hover:bg-grayscale-50',
-);
+const dropdownVariants = cva('aolda-search__dropdown-trigger');
 
 interface SearchOption {
   value: string;
@@ -94,7 +87,7 @@ const Search: React.FC<SearchProps> = ({
         icon={<Icon name="search" size={24} />}
         iconType="icon-only"
         onClick={() => onSearch?.(currentValue)}
-        className={cn('p-3 rounded-lg', className)}
+        className={cn('aolda-search__icon-trigger', className)}
         aria-label="Search"
       />
     );
@@ -103,7 +96,7 @@ const Search: React.FC<SearchProps> = ({
   return (
     <div className={cn(searchVariants(), className)}>
       {variant === 'with-dropdown' && options.length > 0 && (
-        <div className="relative">
+        <div className="aolda-search__dropdown-wrapper">
           <button
             className={cn(dropdownVariants())}
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -113,11 +106,11 @@ const Search: React.FC<SearchProps> = ({
           </button>
           
           {isDropdownOpen && (
-            <div className="absolute top-full left-0 mt-1 bg-white border border-grayscale-300 rounded-lg shadow-lg z-10 min-w-32">
+            <div className="aolda-search__dropdown">
               {options.map((option) => (
                 <button
                   key={option.value}
-                  className="w-full text-left px-4 py-2 text-content-c4 hover:bg-grayscale-50 first:rounded-t-lg last:rounded-b-lg"
+                  className="aolda-search__dropdown-item"
                   onClick={() => handleOptionSelect(option.value)}
                 >
                   {option.label}
@@ -139,7 +132,7 @@ const Search: React.FC<SearchProps> = ({
 
       <button
         onClick={handleSearch}
-        className="flex items-center justify-center px-4 py-3 text-grayscale-600 hover:text-primary-600 transition-colors"
+        className="aolda-search__action"
         aria-label="Search"
       >
         <Icon name="search" size={24} />

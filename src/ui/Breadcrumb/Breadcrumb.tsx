@@ -3,74 +3,31 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 
-const breadcrumbVariants = cva(
-  'flex items-center gap-3',
-  {
-    variants: {
-      variant: {
-        'bare': '',
-        'contained': 'px-2 py-3 border border-grayscale-400 rounded-lg',
-        'highlight': 'px-2 py-3',
-      },
+const breadcrumbVariants = cva('aolda-breadcrumb', {
+  variants: {
+    variant: {
+      bare: '',
+      contained: 'aolda-breadcrumb--variant-contained',
+      highlight: 'aolda-breadcrumb--variant-highlight',
     },
-    defaultVariants: {
-      variant: 'bare',
-    },
-  }
-);
+  },
+  defaultVariants: {
+    variant: 'bare',
+  },
+});
 
-const stepVariants = cva(
-  'inline-flex items-center justify-center min-w-[48px] h-6 text-title-h4 transition-colors',
-  {
-    variants: {
-      variant: {
-        'bare': '',
-        'contained': '',
-        'highlight': '',
-      },
-      current: {
-        true: '',
-        false: 'text-grayscale-600',
-      },
+const stepVariants = cva('aolda-breadcrumb__step', {
+  variants: {
+    variant: {
+      bare: '',
+      contained: '',
+      highlight: 'aolda-breadcrumb__step--variant-highlight',
     },
-    compoundVariants: [
-      {
-        variant: 'bare',
-        current: true,
-        class: 'text-base-black',
-      },
-      {
-        variant: 'bare',
-        current: false,
-        class: 'text-grayscale-600',
-      },
-      {
-        variant: 'contained',
-        current: true,
-        class: 'text-base-black',
-      },
-      {
-        variant: 'contained',
-        current: false,
-        class: 'text-grayscale-600',
-      },
-      {
-        variant: 'highlight',
-        current: true,
-        class: 'text-white bg-primary-600 px-4 py-2 rounded-lg min-h-8 h-auto',
-      },
-      {
-        variant: 'highlight',
-        current: false,
-        class: 'text-grayscale-600',
-      },
-    ],
-    defaultVariants: {
-      variant: 'bare',
-      current: false,
-    },
-  }
-);
+  },
+  defaultVariants: {
+    variant: 'bare',
+  },
+});
 
 export interface BreadcrumbItem {
   id: string;
@@ -99,7 +56,10 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
 }) => {
   const renderStepContent = (item: BreadcrumbItem, isCurrent: boolean) => {
     const content = (
-      <span className={cn(stepVariants({ variant, current: isCurrent }))}>
+      <span
+        className={cn(stepVariants({ variant }))}
+        data-current={isCurrent ? 'true' : 'false'}
+      >
         {item.label}
       </span>
     );
@@ -110,7 +70,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
 
     if (item.href) {
       return (
-        <a href={item.href} className="hover:text-primary-600">
+        <a href={item.href} className="aolda-breadcrumb__step-link">
           {content}
         </a>
       );
@@ -118,7 +78,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
 
     if (item.onClick) {
       return (
-        <button onClick={item.onClick} className="hover:text-primary-600">
+        <button onClick={item.onClick} className="aolda-breadcrumb__step-link">
           {content}
         </button>
       );
@@ -128,38 +88,36 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
   };
 
   const renderHomeIcon = () => {
-    const homeIcon = (
-      <Icon 
-        name="home"
-        size={24} 
-        className="text-base-black hover:text-primary-600 transition-colors" 
-      />
-    );
+    const icon = <Icon name="home" size={24} />;
 
     if (homeHref) {
       return (
-        <a href={homeHref} aria-label="Home" className="inline-flex items-center">
-          {homeIcon}
+        <a href={homeHref} aria-label="Home" className="aolda-breadcrumb__home-button">
+          {icon}
         </a>
       );
     }
 
     if (onHomeClick) {
       return (
-        <button onClick={onHomeClick} aria-label="Home" className="inline-flex items-center">
-          {homeIcon}
+        <button onClick={onHomeClick} aria-label="Home" className="aolda-breadcrumb__home-button">
+          {icon}
         </button>
       );
     }
 
-    return homeIcon;
+    return (
+      <span className="aolda-breadcrumb__home-button" aria-hidden="true">
+        {icon}
+      </span>
+    );
   };
 
   return (
     <nav aria-label="Breadcrumb" className={cn(breadcrumbVariants({ variant }), className)}>
-      <ol className="flex items-center gap-3">
+      <ol className="aolda-breadcrumb__list">
         {showHome && (
-          <li className="flex items-center">
+          <li className="aolda-breadcrumb__item">
             {renderHomeIcon()}
           </li>
         )}
@@ -168,12 +126,10 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
           const isCurrent = currentId ? item.id === currentId : index === items.length - 1;
           
           return (
-            <li key={item.id} className="flex items-center gap-3">
-              <Icon 
-                name="chevron-right"
-                size={20} 
-                className="text-grayscale-600" 
-              />
+            <li key={item.id} className="aolda-breadcrumb__item">
+              <span className="aolda-breadcrumb__separator" aria-hidden="true">
+                <Icon name="chevron-right" size={20} />
+              </span>
               
               {renderStepContent(item, isCurrent)}
             </li>

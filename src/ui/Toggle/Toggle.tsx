@@ -2,36 +2,21 @@ import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../utils/cn';
 
-const toggleVariants = cva(
-  'relative inline-flex items-center rounded-full px-0.5 py-0.5 transition-colors cursor-pointer focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
-  {
-    variants: {
-      variant: {
-        default: 'bg-grayscale-400',
-        primary: 'bg-primary-600',
-      },
+const toggleVariants = cva('aolda-toggle', {
+  variants: {
+    variant: {
+      default: '',
+      primary: '',
     },
-    defaultVariants: {
-      variant: 'default',
-    },
-  }
-);
+  },
+  defaultVariants: {
+    variant: 'default',
+  },
+});
 
-const toggleThumbVariants = cva(
-  'block rounded-full bg-white transition-transform duration-200 ease-in-out',
-  {
-    variants: {
-      size: {
-        default: 'h-5 w-5',
-      },
-    },
-    defaultVariants: {
-      size: 'default',
-    },
-  }
-);
+const toggleThumbVariants = cva('aolda-toggle__thumb');
 
-export interface ToggleProps 
+export interface ToggleProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'>,
     VariantProps<typeof toggleVariants> {
   checked?: boolean;
@@ -40,14 +25,17 @@ export interface ToggleProps
 }
 
 const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
-  ({ className, checked = false, onChange, disabled, 'aria-label': ariaLabel, ...props }, ref) => {
+  (
+    { className, checked = false, onChange, disabled, variant = 'default', 'aria-label': ariaLabel, ...props },
+    ref,
+  ) => {
     const handleClick = () => {
       if (!disabled && onChange) {
         onChange(!checked);
       }
     };
 
-    const computedVariant = checked ? 'primary' : 'default';
+    const computedVariant = checked ? 'primary' : variant ?? 'default';
 
     return (
       <button
@@ -55,24 +43,20 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         role="switch"
         aria-checked={checked}
         aria-label={ariaLabel}
-        className={cn(
-          toggleVariants({ variant: computedVariant, className }),
-          'h-6 w-11'
-        )}
+        className={cn(toggleVariants({ variant: computedVariant, className }))}
+        data-variant={computedVariant}
         onClick={handleClick}
         disabled={disabled}
         ref={ref}
         {...props}
       >
         <span
-          className={cn(
-            toggleThumbVariants(),
-            checked ? 'translate-x-5' : 'translate-x-0'
-          )}
+          className={cn(toggleThumbVariants())}
+          data-checked={checked ? 'true' : 'false'}
         />
       </button>
     );
-  }
+  },
 );
 
 Toggle.displayName = 'Toggle';
