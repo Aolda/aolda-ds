@@ -2,71 +2,71 @@
 
 @theme {
   /* Base colors */
-  --color-base-white: #FFFFFF;
+  --color-base-white: #ffffff;
   --color-base-black: #181818;
 
   /* Primary palette */
-  --color-primary-50: #E8F4FC;
-  --color-primary-100: #D1E8FA;
-  --color-primary-200: #A3D2F5;
-  --color-primary-300: #76BBEF;
-  --color-primary-400: #48A4EA;
-  --color-primary-500: #1A8EE5;
-  --color-primary-600: #1572B8;
+  --color-primary-50: #e8f4fc;
+  --color-primary-100: #d1e8fa;
+  --color-primary-200: #a3d2f5;
+  --color-primary-300: #76bbef;
+  --color-primary-400: #48a4ea;
+  --color-primary-500: #1a8ee5;
+  --color-primary-600: #1572b8;
   --color-primary-700: #105589;
-  --color-primary-800: #0A395C;
-  --color-primary-900: #051C2E;
+  --color-primary-800: #0a395c;
+  --color-primary-900: #051c2e;
 
   /* Secondary palette */
-  --color-secondary-50: #EFF1F6;
-  --color-secondary-100: #DFE3EC;
-  --color-secondary-200: #BEC6DA;
-  --color-secondary-300: #9EAAC7;
-  --color-secondary-400: #7D8EB5;
-  --color-secondary-500: #5D72A2;
-  --color-secondary-600: #4A5B82;
+  --color-secondary-50: #eff1f6;
+  --color-secondary-100: #dfe3ec;
+  --color-secondary-200: #bec6da;
+  --color-secondary-300: #9eaac7;
+  --color-secondary-400: #7d8eb5;
+  --color-secondary-500: #5d72a2;
+  --color-secondary-600: #4a5b82;
   --color-secondary-700: #384461;
-  --color-secondary-800: #252D41;
+  --color-secondary-800: #252d41;
   --color-secondary-900: #131720;
 
   /* Grayscale palette */
-  --color-grayscale-50: #FAFAFA;
-  --color-grayscale-100: #F5F5F5;
-  --color-grayscale-200: #EFEFEF;
-  --color-grayscale-300: #E2E2E2;
-  --color-grayscale-400: #BFBFBF;
-  --color-grayscale-500: #A0A0A0;
+  --color-grayscale-50: #fafafa;
+  --color-grayscale-100: #f5f5f5;
+  --color-grayscale-200: #efefef;
+  --color-grayscale-300: #e2e2e2;
+  --color-grayscale-400: #bfbfbf;
+  --color-grayscale-500: #a0a0a0;
   --color-grayscale-600: #777777;
   --color-grayscale-700: #636363;
   --color-grayscale-800: #444444;
   --color-grayscale-900: #232527;
 
   /* Status colors (optional if used) */
-  --color-status-negative: #E15E51;
-  --color-status-warning: #F7C96E;
-  --color-status-positive: #44BBA1;
+  --color-status-negative: #e15e51;
+  --color-status-warning: #f7c96e;
+  --color-status-positive: #44bba1;
 
   /* Semantic colors used by base layer */
-  --color-background: #FFFFFF;
+  --color-background: #ffffff;
   --color-foreground: #181818;
-  --color-border: #BFBFBF;
+  --color-border: #bfbfbf;
 
   /* Typography families */
   --font-family-sans: 'Noto Sans KR', system-ui, sans-serif;
   --font-family-mono: 'Fira Code', monospace;
 
   /* Text scale: enables text-title-* and text-content-* classes */
-  --text-title-h1: 2rem;      /* 32px */
-  --text-title-h2: 1.5rem;    /* 24px */
-  --text-title-h3: 1.25rem;   /* 20px */
-  --text-title-h4: 1rem;      /* 16px */
-  --text-title-h5: 0.75rem;   /* 12px */
-  --text-title-h6: 0.625rem;  /* 10px */
+  --text-title-h1: 2rem; /* 32px */
+  --text-title-h2: 1.5rem; /* 24px */
+  --text-title-h3: 1.25rem; /* 20px */
+  --text-title-h4: 1rem; /* 16px */
+  --text-title-h5: 0.75rem; /* 12px */
+  --text-title-h6: 0.625rem; /* 10px */
 
   --text-content-c3: 1.25rem; /* 20px */
-  --text-content-c4: 1rem;    /* 16px */
+  --text-content-c4: 1rem; /* 16px */
   --text-content-c6: 0.75rem; /* 12px */
-  --text-content-c7: 0.625rem;/* 10px */
+  --text-content-c7: 0.625rem; /* 10px */
 
   /* Base line height */
   --line-height-default: 1.5;
@@ -78,7 +78,9 @@
     --font-sans: var(--font-family-sans);
   }
 
-  * { @apply border-border; }
+  * {
+    @apply border-border;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-sans);

@@ -34,15 +34,6 @@ export const Playground: Story = {
     const [value, setValue] = useState('');
     const [option, setOption] = useState('all');
 
-    return (
-      <Search
-        {...args}
-        value={value}
-        selectedOption={option}
-        onChange={setValue}
-        onOptionChange={setOption}
-      />
-    );
+    return <Search {...args} value={value} selectedOption={option} onChange={setValue} onOptionChange={setOption} />;
   },
 };
-

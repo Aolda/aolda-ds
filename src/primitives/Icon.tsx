@@ -1,45 +1,40 @@
-import * as React from 'react'
-import { 
-  Home, 
-  ChevronRight, 
-  ChevronLeft, 
+import * as React from 'react';
+
+import {
+  Home,
+  ChevronRight,
+  ChevronLeft,
   ChevronDown,
   Search as SearchIcon,
   Check,
   MinusBox,
   More,
-  LoadingSpinner
-} from '../icons'
+  LoadingSpinner,
+} from '../icons';
 
 const registry = {
-  'home': Home,
+  home: Home,
   'chevron-right': ChevronRight,
   'chevron-left': ChevronLeft,
   'chevron-down': ChevronDown,
-  'search': SearchIcon,
-  'check': Check,
+  search: SearchIcon,
+  check: Check,
   'minus-box': MinusBox,
-  'more': More,
+  more: More,
   'loading-spinner': LoadingSpinner,
-} as const
+} as const;
 
-export type IconName = keyof typeof registry
+export type IconName = keyof typeof registry;
 
 export interface IconProps extends React.SVGProps<SVGSVGElement> {
-  name: IconName
-  size?: number
-  decorative?: boolean
+  name: IconName;
+  size?: number;
+  decorative?: boolean;
 }
 
-export function Icon({ 
-  name, 
-  size = 24, 
-  decorative = true, 
-  className, 
-  ...rest 
-}: IconProps) {
-  const Component = registry[name]
-  
+export function Icon({ name, size = 24, decorative = true, className, ...rest }: IconProps) {
+  const Component = registry[name];
+
   return (
     <Component
       width={size}
@@ -50,5 +45,5 @@ export function Icon({
       style={{ display: 'block' }}
       {...rest}
     />
-  )
+  );
 }

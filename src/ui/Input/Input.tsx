@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 
 const inputVariants = cva('aolda-input__field', {
@@ -60,13 +61,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const generatedId = useId();
     const inputId = id ?? generatedId;
 
-    const computedState = disabled
-      ? 'disabled'
-      : error
-        ? 'error'
-        : success
-          ? 'success'
-          : state ?? 'default';
+    const computedState = disabled ? 'disabled' : error ? 'error' : success ? 'success' : (state ?? 'default');
 
     const computedSize = size ?? 'medium';
     const computedWidth = width ?? (fullWidth ? 'full' : 'default');
@@ -117,9 +112,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             aria-invalid={!!error}
             aria-describedby={describedBy || undefined}
-            className={cn(
-              inputVariants({ size: computedSize, state: computedState, className }),
-            )}
+            className={cn(inputVariants({ size: computedSize, state: computedState, className }))}
             style={iconPadding ? { paddingRight: iconPadding } : undefined}
             {...props}
           />

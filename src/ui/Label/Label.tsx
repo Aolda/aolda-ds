@@ -1,5 +1,6 @@
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 
 const labelVariants = cva('aolda-label', {
@@ -37,49 +38,37 @@ const labelVariants = cva('aolda-label', {
   },
 });
 
-export interface LabelProps
-  extends React.LabelHTMLAttributes<HTMLLabelElement>,
-    VariantProps<typeof labelVariants> {
+export interface LabelProps extends React.LabelHTMLAttributes<HTMLLabelElement>, VariantProps<typeof labelVariants> {
   icon?: React.ReactNode;
 }
 
 const Label = React.forwardRef<HTMLLabelElement, LabelProps>(
-  ({ 
-    className, 
-    variant, 
-    size, 
-    iconPosition,
-    rounded,
-    icon,
-    children, 
-    ...props 
-  }, ref) => {
+  ({ className, variant, size, iconPosition, rounded, icon, children, ...props }, ref) => {
     const iconSize = size === 'large' ? 24 : 16;
-    
+
     return (
       <label
-        className={cn(labelVariants({ 
-          variant, 
-          size, 
-          iconPosition,
-          rounded,
-          className 
-        }))}
+        className={cn(
+          labelVariants({
+            variant,
+            size,
+            iconPosition,
+            rounded,
+            className,
+          }),
+        )}
         ref={ref}
         {...props}
       >
         {icon && (
-          <span
-            className="aolda-label__icon"
-            style={{ width: iconSize, height: iconSize, lineHeight: 1 }}
-          >
+          <span className="aolda-label__icon" style={{ width: iconSize, height: iconSize, lineHeight: 1 }}>
             {icon}
           </span>
         )}
         {children}
       </label>
     );
-  }
+  },
 );
 
 Label.displayName = 'Label';

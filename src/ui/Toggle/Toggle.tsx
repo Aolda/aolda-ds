@@ -1,5 +1,6 @@
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 
 const toggleVariants = cva('aolda-toggle', {
@@ -25,17 +26,14 @@ export interface ToggleProps
 }
 
 const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
-  (
-    { className, checked = false, onChange, disabled, variant = 'default', 'aria-label': ariaLabel, ...props },
-    ref,
-  ) => {
+  ({ className, checked = false, onChange, disabled, variant = 'default', 'aria-label': ariaLabel, ...props }, ref) => {
     const handleClick = () => {
       if (!disabled && onChange) {
         onChange(!checked);
       }
     };
 
-    const computedVariant = checked ? 'primary' : variant ?? 'default';
+    const computedVariant = checked ? 'primary' : (variant ?? 'default');
 
     return (
       <button
@@ -50,10 +48,7 @@ const Toggle = React.forwardRef<HTMLButtonElement, ToggleProps>(
         ref={ref}
         {...props}
       >
-        <span
-          className={cn(toggleThumbVariants())}
-          data-checked={checked ? 'true' : 'false'}
-        />
+        <span className={cn(toggleThumbVariants())} data-checked={checked ? 'true' : 'false'} />
       </button>
     );
   },

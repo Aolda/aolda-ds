@@ -1,5 +1,6 @@
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 
@@ -48,10 +49,7 @@ const Pagination: React.FC<PaginationProps> = ({
         start -= leftExtend;
       }
       if (end < totalPages - 1) {
-        const rightExtend = Math.min(
-          shortage - (start === 2 ? shortage : 0),
-          totalPages - 1 - end,
-        );
+        const rightExtend = Math.min(shortage - (start === 2 ? shortage : 0), totalPages - 1 - end);
         end += rightExtend;
       }
     }
@@ -108,9 +106,7 @@ const Pagination: React.FC<PaginationProps> = ({
                 className="aolda-pagination__more-button"
                 onClick={() => {
                   const targetPage =
-                    page === 'more-start'
-                      ? Math.max(1, currentPage - 5)
-                      : Math.min(totalPages, currentPage + 5);
+                    page === 'more-start' ? Math.max(1, currentPage - 5) : Math.min(totalPages, currentPage + 5);
                   onPageChange(targetPage);
                 }}
               >
@@ -131,7 +127,7 @@ const Pagination: React.FC<PaginationProps> = ({
               className={cn(pageButtonVariants())}
               data-variant={pageVariant}
               data-active={isActive ? 'true' : 'false'}
-              onClick={() => onPageChange(page as number)}
+              onClick={() => onPageChange(page)}
             >
               {page}
             </button>
@@ -142,11 +138,7 @@ const Pagination: React.FC<PaginationProps> = ({
       {showNavigation && <div className="aolda-pagination__spacer" />}
 
       {showNavigation && (
-        <button
-          className={cn(navButtonVariants())}
-          onClick={() => onPageChange(currentPage + 1)}
-          disabled={!canGoNext}
-        >
+        <button className={cn(navButtonVariants())} onClick={() => onPageChange(currentPage + 1)} disabled={!canGoNext}>
           <span>다음</span>
           <Icon name="chevron-right" size={20} />
         </button>

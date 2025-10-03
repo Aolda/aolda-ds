@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 
 const tabsVariants = cva('aolda-tabs', {
@@ -35,9 +36,7 @@ export interface TabsProps extends VariantProps<typeof tabsVariants> {
   className?: string;
 }
 
-export interface TabProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof tabVariants> {
+export interface TabProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof tabVariants> {
   icon?: React.ReactNode;
   isFirst?: boolean;
   isLast?: boolean;
@@ -46,26 +45,9 @@ export interface TabProps
 }
 
 const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
-  (
-    {
-      className,
-      variant = 'default',
-      active = false,
-      icon,
-      isFirst,
-      isLast,
-      children,
-      disabled,
-      ...props
-    },
-    ref,
-  ) => (
+  ({ className, variant = 'default', active = false, icon, isFirst, isLast, children, disabled, ...props }, ref) => (
     <button
-      className={cn(
-        tabVariants({ className }),
-        isFirst && 'aolda-tab--first',
-        isLast && 'aolda-tab--last',
-      )}
+      className={cn(tabVariants({ className }), isFirst && 'aolda-tab--first', isLast && 'aolda-tab--last')}
       data-variant={variant}
       data-active={active ? 'true' : 'false'}
       data-disabled={disabled ? 'true' : 'false'}
@@ -83,13 +65,7 @@ const Tab = React.forwardRef<HTMLButtonElement, TabProps>(
 
 Tab.displayName = 'Tab';
 
-const Tabs: React.FC<TabsProps> = ({
-  items,
-  activeTab,
-  onTabChange,
-  variant = 'default',
-  className,
-}) => {
+const Tabs: React.FC<TabsProps> = ({ items, activeTab, onTabChange, variant = 'default', className }) => {
   const [internalActiveTab, setInternalActiveTab] = useState(activeTab || items[0]?.id || '');
   const currentActiveTab = activeTab ?? internalActiveTab;
 

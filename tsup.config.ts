@@ -1,4 +1,4 @@
-import { defineConfig } from 'tsup'
+import { defineConfig } from 'tsup';
 
 export default defineConfig({
   entry: ['src/index.ts', 'src/tailwind/plugin.ts'],
@@ -7,12 +7,5 @@ export default defineConfig({
   sourcemap: true,
   clean: true,
   target: 'es2021',
-  external: [
-    'react',
-    'react-dom',
-    '@radix-ui/react-slot',
-    'class-variance-authority',
-    'clsx',
-    'tailwind-merge',
-  ],
-})
+  external: ['react', 'react-dom', '@radix-ui/react-slot', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+});

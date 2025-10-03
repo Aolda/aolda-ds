@@ -35,12 +35,12 @@
   margin-bottom: 0.25rem;
 }
 
-.aolda-input__message[data-variant="error"] {
+.aolda-input__message[data-variant='error'] {
   color: var(--color-status-negative);
   margin-top: 0.5rem;
 }
 
-.aolda-input__message[data-variant="success"] {
+.aolda-input__message[data-variant='success'] {
   color: var(--color-status-positive);
   margin-top: 0.5rem;
 }
@@ -68,7 +68,11 @@
   border-radius: 0.75rem;
   border-width: 1px;
   border-style: solid;
-  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
   font-family: inherit;
   color: var(--color-base-black);
   background-color: var(--color-base-white);
@@ -104,7 +108,9 @@
 
 .aolda-input__field--state-default:focus-visible {
   border-color: var(--color-primary-600);
-  box-shadow: 0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500);
+  box-shadow:
+    0 0 0 2px var(--color-base-white),
+    0 0 0 4px var(--color-primary-500);
 }
 
 .aolda-input__field--state-error {
@@ -114,7 +120,9 @@
 
 .aolda-input__field--state-error:focus-visible {
   border-color: var(--color-status-negative);
-  box-shadow: 0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-negative);
+  box-shadow:
+    0 0 0 2px var(--color-base-white),
+    0 0 0 4px var(--color-status-negative);
 }
 
 .aolda-input__field--state-success {
@@ -124,7 +132,9 @@
 
 .aolda-input__field--state-success:focus-visible {
   border-color: var(--color-status-positive);
-  box-shadow: 0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-positive);
+  box-shadow:
+    0 0 0 2px var(--color-base-white),
+    0 0 0 4px var(--color-status-positive);
 }
 
 .aolda-input__field--state-disabled {
