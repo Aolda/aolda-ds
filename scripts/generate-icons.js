@@ -46,18 +46,13 @@ async function generate() {
       ...svgoConfig,
     });
 
-    const baseSvg = optimized.data
-      .replace(/width="[^"]*"\s*/g, '')
-      .replace(/height="[^"]*"\s*/g, '');
+    const baseSvg = optimized.data.replace(/width="[^"]*"\s*/g, '').replace(/height="[^"]*"\s*/g, '');
 
-    const withDynamicSize = baseSvg.replace(
-      '<svg',
-      '<svg {...(size ? { width: size, height: size } : {})} {...props}'
-    );
+    const withDynamicSize = baseSvg.replace('<svg', '<svg {...(size ? { width: size, height: size } : {})} {...props}');
 
     const recolored = COLOR_REPLACEMENTS.reduce(
       (acc, [from, to]) => acc.replace(new RegExp(from, 'ig'), to),
-      withDynamicSize
+      withDynamicSize,
     );
 
     // Convert attributes to React/JSX friendly names

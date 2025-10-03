@@ -33,14 +33,7 @@ type Story = StoryObj<typeof meta>;
 export const Playground: Story = {
   render: ({ checked = false, 'aria-label': ariaLabel = '알림 설정', ...rest }) => {
     const [value, setValue] = useState(checked);
-    return (
-      <Toggle
-        {...rest}
-        checked={value}
-        onChange={setValue}
-        aria-label={ariaLabel}
-      />
-    );
+    return <Toggle {...rest} checked={value} onChange={setValue} aria-label={ariaLabel} />;
   },
   args: {
     checked: false,

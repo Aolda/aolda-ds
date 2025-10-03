@@ -1,5 +1,6 @@
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 
@@ -42,19 +43,12 @@ const Indicator: React.FC<IndicatorProps> = ({ steps, className }) => {
         return (
           <div key={step.id} className="aolda-indicator__step">
             <div className="aolda-indicator__header">
-              <div
-                className={cn(stepCircleVariants())}
-                data-status={step.status}
-              >
+              <div className={cn(stepCircleVariants())} data-status={step.status}>
                 <div className="aolda-indicator__circle-inner">
                   {step.status === 'completed' ? (
                     <Icon name="check" size={24} className="aolda-indicator__icon" />
                   ) : step.status === 'current' ? (
-                    <Icon
-                      name="loading-spinner"
-                      size={24}
-                      className="aolda-indicator__spinner"
-                    />
+                    <Icon name="loading-spinner" size={24} className="aolda-indicator__spinner" />
                   ) : null}
                 </div>
               </div>
@@ -68,10 +62,7 @@ const Indicator: React.FC<IndicatorProps> = ({ steps, className }) => {
               )}
             </div>
 
-            <div
-              className="aolda-indicator__body"
-              style={{ width: isLast ? '36px' : '248.5px' }}
-            >
+            <div className="aolda-indicator__body" style={{ width: isLast ? '36px' : '248.5px' }}>
               <div className={cn(stepDescriptionVariants())}>{step.description}</div>
               <div className={cn(stepTitleVariants())}>{step.title}</div>
             </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 
 const buttonVariants = cva('aolda-btn', {
@@ -57,45 +58,43 @@ export interface ButtonProps
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ 
-    className, 
-    variant, 
-    size, 
-    iconType,
-    rounded,
-    asChild = false, 
-    icon,
-    iconPosition = 'left',
-    loading = false,
-    children, 
-    disabled, 
-    ...props 
-  }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      iconType,
+      rounded,
+      asChild = false,
+      icon,
+      iconPosition = 'left',
+      loading = false,
+      children,
+      disabled,
+      ...props
+    },
+    ref,
+  ) => {
     const Comp = asChild ? Slot : 'button';
-    
-    const computedIconType = iconType || (
-      icon && !children ? 'icon-only' :
-      icon && children ? 'icon-text' :
-      'none'
-    );
-    
+
+    const computedIconType = iconType || (icon && !children ? 'icon-only' : icon && children ? 'icon-text' : 'none');
+
     const isDisabled = disabled || loading;
-    const computedVariant = isDisabled ? 
-      (variant?.includes('ghost') ? 'disabled-ghost' : 'disabled-filled') : 
-      variant;
-    
-    const iconSize = size === 'large' ? 24 : 
-                   size === 'medium' ? 16 : 16;
-    
+    const computedVariant = isDisabled ? (variant?.includes('ghost') ? 'disabled-ghost' : 'disabled-filled') : variant;
+
+    const iconSize = size === 'large' ? 24 : size === 'medium' ? 16 : 16;
+
     return (
       <Comp
-        className={cn(buttonVariants({ 
-          variant: computedVariant, 
-          size, 
-          iconType: computedIconType,
-          rounded,
-          className 
-        }))}
+        className={cn(
+          buttonVariants({
+            variant: computedVariant,
+            size,
+            iconType: computedIconType,
+            rounded,
+            className,
+          }),
+        )}
         ref={ref}
         disabled={isDisabled}
         aria-disabled={isDisabled}
@@ -111,14 +110,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <circle
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="2"
-              className="aolda-btn__spinner-track"
-            />
+            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" className="aolda-btn__spinner-track" />
             <path
               fill="currentColor"
               d="M12 2a10 10 0 0 1 10 10h-2a8 8 0 0 0-8-8V2z"
@@ -126,15 +118,15 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
             />
           </svg>
         )}
-        
+
         {!loading && icon && iconPosition === 'left' && (
           <span className="aolda-btn__icon" style={{ width: iconSize, height: iconSize }}>
             {icon}
           </span>
         )}
-        
+
         {children}
-        
+
         {!loading && icon && iconPosition === 'right' && (
           <span className="aolda-btn__icon" style={{ width: iconSize, height: iconSize }}>
             {icon}
@@ -142,9 +134,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </Comp>
     );
-  }
+  },
 );
 
 Button.displayName = 'Button';
 
-export { Button, buttonVariants }; 
+export { Button, buttonVariants };

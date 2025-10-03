@@ -8,21 +8,25 @@
   width: 2.75rem; /* w-11 */
   height: 1.5rem; /* h-6 */
   border: none;
-  transition: background-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    background-color 150ms ease,
+    box-shadow 150ms ease;
   cursor: pointer;
 }
 
-.aolda-toggle[data-variant="default"] {
+.aolda-toggle[data-variant='default'] {
   background-color: var(--color-grayscale-400);
 }
 
-.aolda-toggle[data-variant="primary"] {
+.aolda-toggle[data-variant='primary'] {
   background-color: var(--color-primary-600);
 }
 
 .aolda-toggle:focus-visible {
   outline: 2px solid transparent;
-  box-shadow: 0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500);
+  box-shadow:
+    0 0 0 2px var(--color-base-white),
+    0 0 0 4px var(--color-primary-500);
 }
 
 .aolda-toggle[disabled] {
@@ -40,6 +44,6 @@
   transform: translateX(0);
 }
 
-.aolda-toggle__thumb[data-checked="true"] {
+.aolda-toggle__thumb[data-checked='true'] {
   transform: translateX(1.25rem); /* translate-x-5 */
 }

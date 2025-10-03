@@ -38,4 +38,3 @@ export const Playground: Story = {
     return <Pagination {...args} currentPage={page} onPageChange={setPage} />;
   },
 };
-

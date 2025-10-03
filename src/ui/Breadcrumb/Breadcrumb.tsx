@@ -1,5 +1,6 @@
 import React from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 
@@ -56,10 +57,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
 }) => {
   const renderStepContent = (item: BreadcrumbItem, isCurrent: boolean) => {
     const content = (
-      <span
-        className={cn(stepVariants({ variant }))}
-        data-current={isCurrent ? 'true' : 'false'}
-      >
+      <span className={cn(stepVariants({ variant }))} data-current={isCurrent ? 'true' : 'false'}>
         {item.label}
       </span>
     );
@@ -116,21 +114,17 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
   return (
     <nav aria-label="Breadcrumb" className={cn(breadcrumbVariants({ variant }), className)}>
       <ol className="aolda-breadcrumb__list">
-        {showHome && (
-          <li className="aolda-breadcrumb__item">
-            {renderHomeIcon()}
-          </li>
-        )}
+        {showHome && <li className="aolda-breadcrumb__item">{renderHomeIcon()}</li>}
 
         {items.map((item, index) => {
           const isCurrent = currentId ? item.id === currentId : index === items.length - 1;
-          
+
           return (
             <li key={item.id} className="aolda-breadcrumb__item">
               <span className="aolda-breadcrumb__separator" aria-hidden="true">
                 <Icon name="chevron-right" size={20} />
               </span>
-              
+
               {renderStepContent(item, isCurrent)}
             </li>
           );

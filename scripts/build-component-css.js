@@ -6,9 +6,7 @@ const CSS_DIR = path.resolve(__dirname, '../src/tailwind/component-css');
 const OUT_DIR = path.resolve(__dirname, '../src/tailwind/generated');
 
 function toCamelCase(name) {
-  return name
-    .replace(/[-_]+(.)?/g, (_, chr) => (chr ? chr.toUpperCase() : ''))
-    .replace(/^(.)/, (m) => m.toLowerCase());
+  return name.replace(/[-_]+(.)?/g, (_, chr) => (chr ? chr.toUpperCase() : '')).replace(/^(.)/, (m) => m.toLowerCase());
 }
 
 function parseCss(content) {
@@ -89,9 +87,7 @@ function build() {
     .map(({ baseName, componentName }) => `import { ${componentName}Components } from './${baseName}';`)
     .join('\n');
 
-  const spreads = componentNames
-    .map(({ componentName }) => `  ...${componentName}Components,`)
-    .join('\n');
+  const spreads = componentNames.map(({ componentName }) => `  ...${componentName}Components,`).join('\n');
 
   const indexContent = `${imports}\n\nexport const componentStyles = {\n${spreads}\n} as const;\n`;
   fs.writeFileSync(path.join(OUT_DIR, `index.ts`), indexContent);

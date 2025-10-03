@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { cva, type VariantProps } from 'class-variance-authority';
+
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
 import { Button } from '../Button/Button';
@@ -78,7 +79,8 @@ const Search: React.FC<SearchProps> = ({
     setIsDropdownOpen(false);
   };
 
-  const selectedOptionLabel = options.find(opt => opt.value === currentSelectedOption)?.label || currentSelectedOption;
+  const selectedOptionLabel =
+    options.find((opt) => opt.value === currentSelectedOption)?.label || currentSelectedOption;
 
   if (variant === 'icon-only') {
     return (
@@ -97,14 +99,11 @@ const Search: React.FC<SearchProps> = ({
     <div className={cn(searchVariants(), className)}>
       {variant === 'with-dropdown' && options.length > 0 && (
         <div className="aolda-search__dropdown-wrapper">
-          <button
-            className={cn(dropdownVariants())}
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-          >
+          <button className={cn(dropdownVariants())} onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
             <span>{selectedOptionLabel}</span>
             <Icon name="chevron-down" size={16} />
           </button>
-          
+
           {isDropdownOpen && (
             <div className="aolda-search__dropdown">
               {options.map((option) => (
@@ -130,11 +129,7 @@ const Search: React.FC<SearchProps> = ({
         className={cn(searchInputVariants({ variant }))}
       />
 
-      <button
-        onClick={handleSearch}
-        className="aolda-search__action"
-        aria-label="Search"
-      >
+      <button onClick={handleSearch} className="aolda-search__action" aria-label="Search">
         <Icon name="search" size={24} />
       </button>
     </div>

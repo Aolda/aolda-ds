@@ -31,7 +31,9 @@
   background: none;
   border: none;
   cursor: pointer;
-  transition: color 150ms ease, opacity 150ms ease;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease;
 }
 
 .aolda-pagination__nav-button:hover {
@@ -56,47 +58,51 @@
   border: 1px solid transparent;
   border-radius: 0.5rem;
   cursor: pointer;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .aolda-pagination__page-button:hover {
   color: var(--color-primary-600);
 }
 
-.aolda-pagination__page-button[data-active="true"][data-variant="default"] {
+.aolda-pagination__page-button[data-active='true'][data-variant='default'] {
   color: var(--color-primary-600);
 }
 
-.aolda-pagination__page-button[data-variant="filled"] {
+.aolda-pagination__page-button[data-variant='filled'] {
   border-radius: 0.75rem;
 }
 
-.aolda-pagination__page-button[data-variant="filled"][data-active="true"] {
+.aolda-pagination__page-button[data-variant='filled'][data-active='true'] {
   background-color: var(--color-primary-600);
   color: var(--color-base-white);
   box-shadow: 0 1px 2px rgba(16, 85, 137, 0.3);
 }
 
-.aolda-pagination__page-button[data-variant="filled"][data-active="false"] {
+.aolda-pagination__page-button[data-variant='filled'][data-active='false'] {
   background-color: transparent;
 }
 
-.aolda-pagination__page-button[data-variant="filled"][data-active="false"]:hover {
+.aolda-pagination__page-button[data-variant='filled'][data-active='false']:hover {
   background-color: var(--color-grayscale-100);
 }
 
-.aolda-pagination__page-button[data-variant="underlined"] {
+.aolda-pagination__page-button[data-variant='underlined'] {
   border-radius: 0;
   border-bottom-width: 2px;
   border-bottom-color: transparent;
 }
 
-.aolda-pagination__page-button[data-variant="underlined"][data-active="true"] {
+.aolda-pagination__page-button[data-variant='underlined'][data-active='true'] {
   border-bottom-color: var(--color-primary-600);
   color: var(--color-primary-600);
 }
 
-.aolda-pagination__page-button[data-variant="underlined"][data-active="false"]:hover {
+.aolda-pagination__page-button[data-variant='underlined'][data-active='false']:hover {
   border-bottom-color: var(--color-grayscale-300);
 }
 
@@ -119,11 +125,12 @@
   border-radius: 0.5rem;
   background: none;
   cursor: pointer;
-  transition: color 150ms ease, background-color 150ms ease;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
 }
 
 .aolda-pagination__more-button:hover {
   color: var(--color-primary-600);
   background-color: var(--color-grayscale-100);
 }
-

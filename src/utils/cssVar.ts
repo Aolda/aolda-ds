@@ -1,11 +1,11 @@
 export function cssVar(token: string): string {
-  return `var(--${token.replace(/\./g, '-')})`
+  return `var(--${token.replace(/\./g, '-')})`;
 }
 
 export function colorVar(token: string): string {
-  return `var(--color-${token})`
+  return `var(--color-${token})`;
 }
 
 export function fontSizeVar(token: string): string {
-  return `var(--font-size-${token})`
+  return `var(--font-size-${token})`;
 }
