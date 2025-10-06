@@ -34,11 +34,11 @@ export const inputComponents = {
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.25rem'
     },
-    '.aolda-input__message[data-variant="error"]': {
+    '.aolda-input__message[data-variant=\'error\']': {
       'color': 'var(--color-status-negative)',
       'margin-top': '0.5rem'
     },
-    '.aolda-input__message[data-variant="success"]': {
+    '.aolda-input__message[data-variant=\'success\']': {
       'color': 'var(--color-status-positive)',
       'margin-top': '0.5rem'
     },

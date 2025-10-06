@@ -49,7 +49,7 @@ export const buttonComponents = {
       'cursor': 'not-allowed',
       'pointer-events': 'none'
     },
-    '.aolda-btn[aria-disabled="true"]': {
+    '.aolda-btn[aria-disabled=\'true\']': {
       'cursor': 'not-allowed',
       'pointer-events': 'none'
     },

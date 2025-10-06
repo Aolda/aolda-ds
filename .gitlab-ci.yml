@@ -1,0 +1,124 @@
+image: node:20
+
+default:
+  tags: ["aolda-ds"]   # 러너 태그와 반드시 일치
+
+stages:
+  - lint
+  - build
+  - release
+  - publish
+
+variables:
+  PNPM_HOME: "/root/.local/share/pnpm"
+  # ❗ PATH는 전역에서 덮어쓰지 않음 (헬퍼 바이너리 경로 보존)
+  NPM_CONFIG_FUND: "false"
+  NPM_CONFIG_AUDIT: "false"
+
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - .pnpm-store
+
+.pnpm_setup: &pnpm_setup
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@9 --activate || corepack prepare pnpm@latest --activate
+    - pnpm config set store-dir .pnpm-store
+    - export PATH="$PNPM_HOME:$PATH"     # ← 각 잡에서만 PATH 확장
+    - pnpm install --frozen-lockfile
+
+lint:
+  stage: lint
+  <<: *pnpm_setup
+  script:
+    - pnpm lint
+    - pnpm type-check
+  rules:
+    - if: '$CI_COMMIT_TAG'
+      when: never
+    - when: on_success
+
+build:
+  stage: build
+  <<: *pnpm_setup
+  script:
+    - pnpm build
+  artifacts:
+    paths:
+      - dist
+      - styles.css
+    expire_in: 1 week
+  rules:
+    - when: on_success
+
+release:
+  stage: release
+  needs:
+    - job: build
+      artifacts: false
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - when: never
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@9 --activate || corepack prepare pnpm@latest --activate
+    - pnpm config set store-dir .pnpm-store
+    - export PATH="$PNPM_HOME:$PATH"     # ← 여기서도 PATH 확장
+    - pnpm install --frozen-lockfile
+    - git config user.email "${GITLAB_USER_EMAIL:-ci@gitlab}"
+    - git config user.name "${GITLAB_USER_NAME:-GitLab CI}"
+  script:
+    - |
+      if [ -z "$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' -print -quit)" ]; then
+        echo "No pending changesets. Skipping release step.";
+        exit 0;
+      fi
+    - pnpm changeset version
+    - pnpm install --no-frozen-lockfile
+    - |
+      if [ -z "$(git status --porcelain)" ]; then
+        echo "No version changes to commit.";
+        exit 0;
+      fi
+    - export HUSKY=0
+    - |
+      VERSION=$(node -p "require('./package.json').version")
+      git add .
+      git commit -m "chore: release v${VERSION}"
+      git tag "v${VERSION}"
+    - |
+      if [ -z "${RELEASE_TOKEN}" ]; then
+        echo "RELEASE_TOKEN is not configured";
+        exit 1;
+      fi
+    - git push "https://${RELEASE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" HEAD:main
+    - git push "https://${RELEASE_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" --tags
+
+publish:
+  stage: publish
+  needs: []
+  rules:
+    - if: '$CI_COMMIT_TAG =~ /^v\d+\.\d+\.\d+$/'
+      when: on_success
+    - when: never
+  before_script:
+    - corepack enable
+    - corepack prepare pnpm@9 --activate || corepack prepare pnpm@latest --activate
+    - pnpm config set store-dir .pnpm-store
+    - export PATH="$PNPM_HOME:$PATH"     # ← 여기서도 PATH 확장
+    - pnpm install --frozen-lockfile
+    - |
+      if [ -z "${NPM_TOKEN}" ]; then
+        echo "NPM_TOKEN is not configured";
+        exit 1;
+      fi
+    - echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+    - VERSION=$(node -p "require('./package.json').version")
+    - |
+      if [ "v${VERSION}" != "${CI_COMMIT_TAG}" ]; then
+        echo "Tag ${CI_COMMIT_TAG} does not match package.json version v${VERSION}";
+        exit 1;
+      fi
+  script:
+    - pnpm publish --access public --no-git-checks

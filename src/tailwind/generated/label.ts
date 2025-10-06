@@ -64,52 +64,52 @@ export const labelComponents = {
       'background-color': 'var(--color-primary-100)'
     },
     '.aolda-label--variant-positive': {
-      'background-color': '#F1FDF1',
+      'background-color': '#f1fdf1',
       'color': 'var(--color-status-positive)',
       'border': '1px solid var(--color-status-positive)'
     },
     '.aolda-label--variant-positive:hover': {
-      'background-color': '#DBF6DB'
+      'background-color': '#dbf6db'
     },
     '.aolda-label--variant-warning': {
-      'background-color': '#FDF7F1',
+      'background-color': '#fdf7f1',
       'color': 'var(--color-status-warning)',
       'border': '1px solid var(--color-status-warning)'
     },
     '.aolda-label--variant-warning:hover': {
-      'background-color': '#FEF0E0'
+      'background-color': '#fef0e0'
     },
     '.aolda-label--variant-negative': {
-      'background-color': '#FDF6F1',
+      'background-color': '#fdf6f1',
       'color': 'var(--color-status-negative)',
       'border': '1px solid var(--color-status-negative)'
     },
     '.aolda-label--variant-negative:hover': {
-      'background-color': '#F9DDDD'
+      'background-color': '#f9dddd'
     },
     '.aolda-label--variant-positive-dashed': {
-      'background-color': '#F1FDF1',
+      'background-color': '#f1fdf1',
       'color': 'var(--color-status-positive)',
       'border': '1px dashed var(--color-status-positive)'
     },
     '.aolda-label--variant-positive-dashed:hover': {
-      'background-color': '#DBF6DB'
+      'background-color': '#dbf6db'
     },
     '.aolda-label--variant-warning-dashed': {
-      'background-color': '#FDF7F1',
+      'background-color': '#fdf7f1',
       'color': 'var(--color-status-warning)',
       'border': '1px dashed var(--color-status-warning)'
     },
     '.aolda-label--variant-warning-dashed:hover': {
-      'background-color': '#FEF0E0'
+      'background-color': '#fef0e0'
     },
     '.aolda-label--variant-negative-dashed': {
-      'background-color': '#FDF6F1',
+      'background-color': '#fdf6f1',
       'color': 'var(--color-status-negative)',
       'border': '1px dashed var(--color-status-negative)'
     },
     '.aolda-label--variant-negative-dashed:hover': {
-      'background-color': '#F9DDDD'
+      'background-color': '#f9dddd'
     }
   } as const;
 

@@ -11,10 +11,10 @@ export const toggleComponents = {
       'transition': 'background-color 150ms ease, box-shadow 150ms ease',
       'cursor': 'pointer'
     },
-    '.aolda-toggle[data-variant="default"]': {
+    '.aolda-toggle[data-variant=\'default\']': {
       'background-color': 'var(--color-grayscale-400)'
     },
-    '.aolda-toggle[data-variant="primary"]': {
+    '.aolda-toggle[data-variant=\'primary\']': {
       'background-color': 'var(--color-primary-600)'
     },
     '.aolda-toggle:focus-visible': {
@@ -34,7 +34,7 @@ export const toggleComponents = {
       'transition': 'transform 200ms ease',
       'transform': 'translateX(0)'
     },
-    '.aolda-toggle__thumb[data-checked="true"]': {
+    '.aolda-toggle__thumb[data-checked=\'true\']': {
       'transform': 'translateX(1.25rem)'
     }
   } as const;

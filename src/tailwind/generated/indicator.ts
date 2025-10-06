@@ -23,16 +23,16 @@ export const indicatorComponents = {
       'transition': 'background-color 150ms ease, border-color 150ms ease',
       'flex-shrink': '0'
     },
-    '.aolda-indicator__circle[data-status="completed"]': {
+    '.aolda-indicator__circle[data-status=\'completed\']': {
       'background-color': 'var(--color-secondary-600)',
       'color': 'var(--color-base-white)'
     },
-    '.aolda-indicator__circle[data-status="current"]': {
+    '.aolda-indicator__circle[data-status=\'current\']': {
       'background-color': 'var(--color-base-white)',
       'border': '2px solid var(--color-primary-600)',
       'color': 'var(--color-primary-600)'
     },
-    '.aolda-indicator__circle[data-status="pending"]': {
+    '.aolda-indicator__circle[data-status=\'pending\']': {
       'background-color': 'var(--color-grayscale-400)',
       'color': 'var(--color-base-white)'
     },
@@ -55,13 +55,13 @@ export const indicatorComponents = {
       'transition': 'background-color 150ms ease',
       'flex-shrink': '0'
     },
-    '.aolda-indicator__connector[data-status="completed"]': {
+    '.aolda-indicator__connector[data-status=\'completed\']': {
       'background-color': 'var(--color-secondary-600)'
     },
-    '.aolda-indicator__connector[data-status="active"]': {
+    '.aolda-indicator__connector[data-status=\'active\']': {
       'background-color': 'var(--color-secondary-600)'
     },
-    '.aolda-indicator__connector[data-status="pending"]': {
+    '.aolda-indicator__connector[data-status=\'pending\']': {
       'background-color': 'var(--color-grayscale-400)'
     },
     '.aolda-indicator__body': {

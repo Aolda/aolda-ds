@@ -30,7 +30,8 @@ function parseCss(content) {
       const prop = decl.slice(0, colonIndex).trim();
       const value = decl.slice(colonIndex + 1).trim();
       if (!prop || !value) continue;
-      declarations[prop] = value;
+      const normalizedValue = value.replace(/\s+/g, ' ');
+      declarations[prop] = normalizedValue;
     }
     for (const selector of rawSelectors) {
       result[selector] = { ...(result[selector] || {}), ...declarations };

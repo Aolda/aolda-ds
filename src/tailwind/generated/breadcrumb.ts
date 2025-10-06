@@ -54,7 +54,7 @@ export const breadcrumbComponents = {
       'transition': 'color 150ms ease, background-color 150ms ease, border-color 150ms ease',
       'color': 'var(--color-base-black)'
     },
-    '.aolda-breadcrumb__step[data-current="false"]': {
+    '.aolda-breadcrumb__step[data-current=\'false\']': {
       'color': 'var(--color-grayscale-600)'
     },
     '.aolda-breadcrumb__step--variant-highlight': {
@@ -64,7 +64,7 @@ export const breadcrumbComponents = {
       'border-radius': '0.75rem',
       'background-color': 'transparent'
     },
-    '.aolda-breadcrumb__step--variant-highlight[data-current="true"]': {
+    '.aolda-breadcrumb__step--variant-highlight[data-current=\'true\']': {
       'background-color': 'var(--color-primary-600)',
       'color': 'var(--color-base-white)'
     },
@@ -89,7 +89,7 @@ export const breadcrumbComponents = {
       'user-select': 'none',
       'transition': 'color 150ms ease'
     },
-    '.aolda-breadcrumb__label[data-disabled="true"]': {
+    '.aolda-breadcrumb__label[data-disabled=\'true\']': {
       'color': 'var(--color-grayscale-600)',
       'cursor': 'not-allowed'
     }
