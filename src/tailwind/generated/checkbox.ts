@@ -23,29 +23,29 @@ export const checkboxComponents = {
       'outline': '2px solid transparent',
       'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
     },
-    '.aolda-checkbox-control[data-state="checked"]': {
+    '.aolda-checkbox-control[data-state=\'checked\']': {
       'background-color': 'var(--color-base-black)',
       'border-color': 'transparent',
       'color': 'var(--color-base-white)'
     },
-    '.aolda-checkbox-control[data-state="indeterminate"]': {
+    '.aolda-checkbox-control[data-state=\'indeterminate\']': {
       'background-color': 'var(--color-base-black)',
       'border-color': 'transparent',
       'color': 'var(--color-base-white)'
     },
-    '.aolda-checkbox-control[data-disabled="true"]': {
+    '.aolda-checkbox-control[data-disabled=\'true\']': {
       'cursor': 'not-allowed',
       'opacity': '0.5'
     },
-    '.aolda-checkbox-control[data-disabled="true"][data-state="checked"]': {
+    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'checked\']': {
       'background-color': 'var(--color-grayscale-400)',
       'border-color': 'transparent'
     },
-    '.aolda-checkbox-control[data-disabled="true"][data-state="indeterminate"]': {
+    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'indeterminate\']': {
       'background-color': 'var(--color-grayscale-400)',
       'border-color': 'transparent'
     },
-    '.aolda-checkbox-control[data-disabled="true"][data-state="unchecked"]': {
+    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'unchecked\']': {
       'border-color': 'var(--color-grayscale-400)',
       'background-color': 'var(--color-base-white)'
     },
@@ -70,7 +70,7 @@ export const checkboxComponents = {
       'cursor': 'pointer',
       'user-select': 'none'
     },
-    '.aolda-checkbox__label[data-disabled="true"]': {
+    '.aolda-checkbox__label[data-disabled=\'true\']': {
       'color': 'var(--color-grayscale-400)',
       'cursor': 'not-allowed'
     }
