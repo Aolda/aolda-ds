@@ -25,22 +25,6 @@ export const buttonComponents = {
       'align-items': 'center',
       'justify-content': 'center'
     },
-    '.aolda-btn__spinner': {
-      'animation': 'aolda-btn-spin 1s linear infinite',
-      'display': 'inline-block'
-    },
-    '.aolda-btn__spinner-track': {
-      'opacity': '0.25'
-    },
-    '.aolda-btn__spinner-head': {
-      'opacity': '0.75'
-    },
-    'from': {
-      'transform': 'rotate(0deg)'
-    },
-    'to': {
-      'transform': 'rotate(360deg)'
-    },
     '.aolda-btn:focus-visible': {
       'outline': '2px solid transparent',
       'box-shadow': '0 0 0 2px var(--color-primary-500), 0 0 0 4px var(--color-base-white)'

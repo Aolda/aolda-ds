@@ -47,8 +47,8 @@ export const indicatorComponents = {
       'color': 'currentColor'
     },
     '.aolda-indicator__spinner': {
-      'animation': 'aolda-indicator-spin 2s linear infinite',
-      'transform-origin': 'center'
+      'transform-origin': 'center',
+      'stroke-width': '2'
     },
     '.aolda-indicator__connector': {
       'height': '2px',
@@ -79,12 +79,6 @@ export const indicatorComponents = {
       'color': 'var(--color-base-black)',
       'margin-top': '0.25rem',
       'white-space': 'nowrap'
-    },
-    'from': {
-      'transform': 'rotate(0deg)'
-    },
-    'to': {
-      'transform': 'rotate(360deg)'
     }
   } as const;
 

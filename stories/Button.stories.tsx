@@ -43,9 +43,6 @@ const meta = {
     rounded: {
       control: 'boolean',
     },
-    loading: {
-      control: 'boolean',
-    },
   },
 } satisfies Meta<typeof Button>;
 

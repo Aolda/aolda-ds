@@ -31,28 +31,6 @@
   justify-content: center;
 }
 
-.aolda-btn__spinner {
-  animation: aolda-btn-spin 1s linear infinite;
-  display: inline-block;
-}
-
-.aolda-btn__spinner-track {
-  opacity: 0.25;
-}
-
-.aolda-btn__spinner-head {
-  opacity: 0.75;
-}
-
-@keyframes aolda-btn-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .aolda-btn:focus-visible {
   outline: 2px solid transparent;
   box-shadow:
