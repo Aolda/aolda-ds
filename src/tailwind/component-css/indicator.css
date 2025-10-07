@@ -58,8 +58,8 @@
 }
 
 .aolda-indicator__spinner {
-  animation: aolda-indicator-spin 2s linear infinite;
   transform-origin: center;
+  stroke-width: 2;
 }
 
 .aolda-indicator__connector {
@@ -94,13 +94,4 @@
   color: var(--color-base-black);
   margin-top: 0.25rem;
   white-space: nowrap;
-}
-
-@keyframes aolda-indicator-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
 }

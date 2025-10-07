@@ -54,7 +54,6 @@ export interface ButtonProps
   asChild?: boolean;
   icon?: React.ReactNode;
   iconPosition?: 'left' | 'right';
-  loading?: boolean;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
@@ -68,7 +67,6 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       asChild = false,
       icon,
       iconPosition = 'left',
-      loading = false,
       children,
       disabled,
       ...props
@@ -79,7 +77,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     const computedIconType = iconType || (icon && !children ? 'icon-only' : icon && children ? 'icon-text' : 'none');
 
-    const isDisabled = disabled || loading;
+    const isDisabled = Boolean(disabled);
     const computedVariant = isDisabled ? (variant?.includes('ghost') ? 'disabled-ghost' : 'disabled-filled') : variant;
 
     const iconSize = size === 'large' ? 24 : size === 'medium' ? 16 : 16;
@@ -98,28 +96,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={isDisabled}
         aria-disabled={isDisabled}
-        aria-busy={loading}
         {...props}
       >
-        {loading && (
-          <svg
-            className="aolda-btn__spinner"
-            width={iconSize}
-            height={iconSize}
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" className="aolda-btn__spinner-track" />
-            <path
-              fill="currentColor"
-              d="M12 2a10 10 0 0 1 10 10h-2a8 8 0 0 0-8-8V2z"
-              className="aolda-btn__spinner-head"
-            />
-          </svg>
-        )}
-
-        {!loading && icon && iconPosition === 'left' && (
+        {icon && iconPosition === 'left' && (
           <span className="aolda-btn__icon" style={{ width: iconSize, height: iconSize }}>
             {icon}
           </span>
@@ -127,7 +106,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
         {children}
 
-        {!loading && icon && iconPosition === 'right' && (
+        {icon && iconPosition === 'right' && (
           <span className="aolda-btn__icon" style={{ width: iconSize, height: iconSize }}>
             {icon}
           </span>
