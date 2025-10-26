@@ -1,0 +1,7 @@
+# @aolda/ui
+
+## 0.0.3
+
+### Patch Changes
+
+- d0c69d4: fix: Breadcrumb 아이콘 및 라벨 커스텀 지원 및 기본 홈 아이콘 제거
