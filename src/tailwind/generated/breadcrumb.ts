@@ -33,15 +33,6 @@ export const breadcrumbComponents = {
       'display': 'flex',
       'align-items': 'center'
     },
-    '.aolda-breadcrumb__home-button': {
-      'color': 'var(--color-base-black)',
-      'display': 'inline-flex',
-      'align-items': 'center',
-      'transition': 'color 150ms ease'
-    },
-    '.aolda-breadcrumb__home-button:hover': {
-      'color': 'var(--color-primary-600)'
-    },
     '.aolda-breadcrumb__step': {
       'display': 'inline-flex',
       'align-items': 'center',
@@ -49,10 +40,25 @@ export const breadcrumbComponents = {
       'min-width': '3rem',
       'height': '1.5rem',
       'font-size': 'var(--text-title-h4)',
-      'line-height': '1.5',
+      'line-height': '1',
       'border-radius': '0.5rem',
       'transition': 'color 150ms ease, background-color 150ms ease, border-color 150ms ease',
-      'color': 'var(--color-base-black)'
+      'color': 'var(--color-base-black)',
+      'gap': '0.5rem'
+    },
+    '.aolda-breadcrumb__step[data-icon-only=\'true\']': {
+      'min-width': 'auto',
+      'gap': '0'
+    },
+    '.aolda-breadcrumb__step-label': {
+      'display': 'inline-flex',
+      'align-items': 'center'
+    },
+    '.aolda-breadcrumb__step-icon': {
+      'display': 'inline-flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      'line-height': '0'
     },
     '.aolda-breadcrumb__step[data-current=\'false\']': {
       'color': 'var(--color-grayscale-600)'
@@ -76,22 +82,14 @@ export const breadcrumbComponents = {
       'border': 'none',
       'padding': '0',
       'font': 'inherit',
-      'cursor': 'pointer'
+      'cursor': 'pointer',
+      'display': 'inline-flex',
+      'align-items': 'center',
+      'justify-content': 'center',
+      'line-height': '1'
     },
     '.aolda-breadcrumb__step-link:hover': {
       'color': 'var(--color-primary-600)'
-    },
-    '.aolda-breadcrumb__label': {
-      'font-size': 'var(--text-title-h4)',
-      'line-height': '1.5',
-      'color': 'var(--color-base-black)',
-      'cursor': 'pointer',
-      'user-select': 'none',
-      'transition': 'color 150ms ease'
-    },
-    '.aolda-breadcrumb__label[data-disabled=\'true\']': {
-      'color': 'var(--color-grayscale-600)',
-      'cursor': 'not-allowed'
     }
   } as const;
 
