@@ -4,8 +4,13 @@ export const checkboxComponents = {
       'align-items': 'center',
       'gap': '0.5rem'
     },
-    '.aolda-checkbox-control': {
+    '.aolda-checkbox__control-wrapper': {
       'position': 'relative',
+      'display': 'inline-flex',
+      'align-items': 'center',
+      'justify-content': 'center'
+    },
+    '.aolda-checkbox-control': {
       'display': 'inline-flex',
       'align-items': 'center',
       'justify-content': 'center',
@@ -34,8 +39,8 @@ export const checkboxComponents = {
       'color': 'var(--color-base-white)'
     },
     '.aolda-checkbox-control[data-disabled=\'true\']': {
-      'cursor': 'not-allowed',
-      'opacity': '0.5'
+      'opacity': '0.5',
+      'cursor': 'not-allowed'
     },
     '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'checked\']': {
       'background-color': 'var(--color-grayscale-400)',
@@ -55,19 +60,36 @@ export const checkboxComponents = {
       'justify-content': 'center',
       'width': '1rem',
       'height': '1rem',
-      'color': 'currentColor'
+      'color': 'currentColor',
+      'position': 'relative'
+    },
+    '.aolda-checkbox__icon-check': {
+      'display': 'block',
+      'opacity': '0',
+      'transition': 'opacity 150ms ease'
+    },
+    '.aolda-checkbox__icon[data-state=\'checked\'] .aolda-checkbox__icon-check': {
+      'opacity': '1'
     },
     '.aolda-checkbox__indicator': {
+      'display': 'block',
       'width': '0.625rem',
       'height': '0.125rem',
       'border-radius': '0.125rem',
-      'background-color': 'currentColor'
+      'background-color': 'currentColor',
+      'pointer-events': 'none',
+      'position': 'absolute',
+      'transition': 'opacity 150ms ease',
+      'opacity': '0'
+    },
+    '.aolda-checkbox__icon[data-state=\'indeterminate\'] .aolda-checkbox__indicator': {
+      'opacity': '1'
     },
     '.aolda-checkbox__label': {
+      'cursor': 'pointer',
       'font-size': 'var(--text-title-h4)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
-      'cursor': 'pointer',
       'user-select': 'none'
     },
     '.aolda-checkbox__label[data-disabled=\'true\']': {

@@ -32,6 +32,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
+  args: {
+    checked: false,
+    indeterminate: false,
+  },
+
   render: ({ label = '동의합니다', checked = false, indeterminate = false, disabled = false, ...rest }) => {
     const [value, setValue] = useState(checked);
     return (

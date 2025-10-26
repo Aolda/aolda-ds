@@ -29,10 +29,11 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
     const isDisabled = disabled;
     const isChecked = Boolean(props.checked);
     const state = indeterminate ? 'indeterminate' : isChecked ? 'checked' : 'unchecked';
+    const iconState = indeterminate ? 'indeterminate' : isChecked ? 'checked' : 'unchecked';
 
     return (
       <div className="aolda-checkbox-group">
-        <div>
+        <div className="aolda-checkbox__control-wrapper">
           <input type="checkbox" id={checkboxId} className="aolda-sr-only" disabled={disabled} ref={ref} {...props} />
           <label
             htmlFor={checkboxId}
@@ -40,11 +41,10 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             data-state={state}
             data-disabled={isDisabled ? 'true' : 'false'}
           >
-            {(isChecked || indeterminate) && (
-              <span className="aolda-checkbox__icon">
-                {indeterminate ? <span className="aolda-checkbox__indicator" /> : <Icon name="check" size={16} />}
-              </span>
-            )}
+            <span className="aolda-checkbox__icon" data-state={iconState} aria-hidden="true">
+              <Icon name="check" size={16} className="aolda-checkbox__icon-check" />
+              <span className="aolda-checkbox__indicator" />
+            </span>
           </label>
         </div>
         {label && (
