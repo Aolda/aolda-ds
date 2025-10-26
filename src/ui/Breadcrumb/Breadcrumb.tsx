@@ -32,33 +32,52 @@ const stepVariants = cva('aolda-breadcrumb__step', {
 
 export interface BreadcrumbItem {
   id: string;
-  label: string;
+  label?: React.ReactNode;
+  icon?: React.ReactNode;
   href?: string;
   onClick?: () => void;
+  ariaLabel?: string;
 }
 
 export interface BreadcrumbProps extends VariantProps<typeof breadcrumbVariants> {
   items: BreadcrumbItem[];
   currentId?: string;
-  showHome?: boolean;
-  onHomeClick?: () => void;
-  homeHref?: string;
   className?: string;
 }
 
-const Breadcrumb: React.FC<BreadcrumbProps> = ({
-  items,
-  currentId,
-  variant = 'bare',
-  showHome = true,
-  onHomeClick,
-  homeHref,
-  className,
-}) => {
+type StepContentProps = React.HTMLAttributes<HTMLSpanElement> & {
+  'data-current'?: 'true' | 'false';
+  'data-icon-only'?: 'true' | 'false';
+};
+
+const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'bare', className }) => {
   const renderStepContent = (item: BreadcrumbItem, isCurrent: boolean) => {
+    const hasLabel = item.label !== undefined && item.label !== null && item.label !== '';
+    const hasIcon = item.icon !== undefined && item.icon !== null;
+    const isIconOnly = hasIcon && !hasLabel;
+
+    const contentProps: StepContentProps = {
+      className: cn(stepVariants({ variant })),
+      'data-current': isCurrent ? 'true' : 'false',
+      'data-icon-only': isIconOnly ? 'true' : 'false',
+    };
+
+    if (!hasLabel && item.ariaLabel && !item.href && !item.onClick) {
+      contentProps['aria-label'] = item.ariaLabel;
+    }
+
+    if (!hasLabel && item.ariaLabel && (item.href || item.onClick)) {
+      contentProps['aria-hidden'] = 'true';
+    }
+
     const content = (
-      <span className={cn(stepVariants({ variant }))} data-current={isCurrent ? 'true' : 'false'}>
-        {item.label}
+      <span {...contentProps}>
+        {hasIcon && (
+          <span className="aolda-breadcrumb__step-icon" aria-hidden={hasLabel ? 'true' : undefined}>
+            {item.icon}
+          </span>
+        )}
+        {hasLabel && <span className="aolda-breadcrumb__step-label">{item.label}</span>}
       </span>
     );
 
@@ -67,16 +86,20 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
     }
 
     if (item.href) {
+      const interactiveLabel = !hasLabel && item.ariaLabel ? { 'aria-label': item.ariaLabel } : undefined;
+
       return (
-        <a href={item.href} className="aolda-breadcrumb__step-link">
+        <a href={item.href} className="aolda-breadcrumb__step-link" {...interactiveLabel}>
           {content}
         </a>
       );
     }
 
     if (item.onClick) {
+      const interactiveLabel = !hasLabel && item.ariaLabel ? { 'aria-label': item.ariaLabel } : undefined;
+
       return (
-        <button onClick={item.onClick} className="aolda-breadcrumb__step-link">
+        <button onClick={item.onClick} className="aolda-breadcrumb__step-link" type="button" {...interactiveLabel}>
           {content}
         </button>
       );
@@ -85,45 +108,19 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({
     return content;
   };
 
-  const renderHomeIcon = () => {
-    const icon = <Icon name="home" size={24} />;
-
-    if (homeHref) {
-      return (
-        <a href={homeHref} aria-label="Home" className="aolda-breadcrumb__home-button">
-          {icon}
-        </a>
-      );
-    }
-
-    if (onHomeClick) {
-      return (
-        <button onClick={onHomeClick} aria-label="Home" className="aolda-breadcrumb__home-button">
-          {icon}
-        </button>
-      );
-    }
-
-    return (
-      <span className="aolda-breadcrumb__home-button" aria-hidden="true">
-        {icon}
-      </span>
-    );
-  };
-
   return (
     <nav aria-label="Breadcrumb" className={cn(breadcrumbVariants({ variant }), className)}>
       <ol className="aolda-breadcrumb__list">
-        {showHome && <li className="aolda-breadcrumb__item">{renderHomeIcon()}</li>}
-
         {items.map((item, index) => {
           const isCurrent = currentId ? item.id === currentId : index === items.length - 1;
 
           return (
             <li key={item.id} className="aolda-breadcrumb__item">
-              <span className="aolda-breadcrumb__separator" aria-hidden="true">
-                <Icon name="chevron-right" size={20} />
-              </span>
+              {index > 0 && (
+                <span className="aolda-breadcrumb__separator" aria-hidden="true">
+                  <Icon name="chevron-right" size={20} />
+                </span>
+              )}
 
               {renderStepContent(item, isCurrent)}
             </li>
