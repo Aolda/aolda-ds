@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 0.0.4
+
+### Patch Changes
+
+- 9464e0f: fix: Checkbox Layout Shift 방지 및 컨트롤/라벨 정렬'
+
 ## 0.0.3
 
 ### Patch Changes
