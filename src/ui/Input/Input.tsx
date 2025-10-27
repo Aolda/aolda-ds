@@ -33,8 +33,6 @@ export interface InputProps
   required?: boolean;
   icon?: React.ReactNode;
   button?: React.ReactNode;
-  /** @deprecated Use width prop instead */
-  fullWidth?: boolean;
   width?: 'auto' | 'full' | 'default';
 }
 
@@ -52,7 +50,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       required,
       icon,
       id,
-      fullWidth,
       disabled,
       ...props
     },
@@ -64,7 +61,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const computedState = disabled ? 'disabled' : error ? 'error' : success ? 'success' : (state ?? 'default');
 
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? (fullWidth ? 'full' : 'default');
+    const computedWidth = width ?? 'default';
 
     const iconPadding = icon
       ? computedSize === 'small'
@@ -83,10 +80,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       .join(' ');
 
     return (
-      <div className={cn('aolda-input', fullWidth && 'aolda-input--width-full')}>
+      <div className={cn('aolda-input', computedWidth === 'full' && 'aolda-input--width-full')}>
         {label && (
           <div className="aolda-input__label-row">
-            <label htmlFor={inputId} className="aolda-input__label">
+            <label
+              htmlFor={inputId}
+              className={cn('aolda-input__label', computedSize === 'small' && 'aolda-input__label--size-small')}
+            >
               {label}
             </label>
             {required && <span className="aolda-input__required">*</span>}
@@ -100,11 +100,12 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         <div
-          className={cn('aolda-input__control', {
-            'aolda-input__control--width-default': computedWidth === 'default',
-            'aolda-input__control--width-full': computedWidth === 'full',
-            'aolda-input__control--width-auto': computedWidth === 'auto',
-          })}
+          className={cn(
+            'aolda-input__control',
+            computedWidth === 'default' && `aolda-input__control--size-${computedSize}`,
+            computedWidth === 'full' && 'aolda-input__control--width-full',
+            computedWidth === 'auto' && 'aolda-input__control--width-auto',
+          )}
         >
           <input
             id={inputId}

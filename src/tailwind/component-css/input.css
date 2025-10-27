@@ -12,7 +12,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.25rem; /* gap-1 */
-  margin-bottom: 0.5rem; /* mb-2 */
+  margin-bottom: 0.25rem; /* mb-1 */
 }
 
 .aolda-input__label {
@@ -21,6 +21,10 @@
   color: var(--color-base-black);
   cursor: pointer;
   user-select: none;
+}
+
+.aolda-input__label--size-small {
+  font-size: var(--text-title-h5);
 }
 
 .aolda-input__required {
@@ -32,7 +36,7 @@
   font-size: var(--text-content-c7);
   line-height: 1.5;
   color: var(--color-grayscale-600);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .aolda-input__message[data-variant='error'] {
@@ -51,16 +55,28 @@
   width: auto;
 }
 
-.aolda-input__control--width-default {
-  width: 17.8125rem; /* 285px */
+.aolda-input__control--size-small {
+  width: clamp(240px, 100%, 300px);
+}
+
+.aolda-input__control--size-medium {
+  width: clamp(320px, 100%, 400px);
+}
+
+.aolda-input__control--size-large {
+  width: clamp(400px, 100%, 500px);
 }
 
 .aolda-input__control--width-full {
   width: 100%;
+  min-width: unset;
+  max-width: unset;
 }
 
 .aolda-input__control--width-auto {
   width: auto;
+  min-width: unset;
+  max-width: unset;
 }
 
 .aolda-input__field {
