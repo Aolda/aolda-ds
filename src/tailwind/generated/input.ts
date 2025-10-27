@@ -10,7 +10,7 @@ export const inputComponents = {
       'display': 'inline-flex',
       'align-items': 'center',
       'gap': '0.25rem',
-      'margin-bottom': '0.5rem'
+      'margin-bottom': '0.25rem'
     },
     '.aolda-input__label': {
       'font-size': 'var(--text-title-h4)',
@@ -19,6 +19,9 @@ export const inputComponents = {
       'cursor': 'pointer',
       'user-select': 'none'
     },
+    '.aolda-input__label--size-small': {
+      'font-size': 'var(--text-title-h5)'
+    },
     '.aolda-input__required': {
       'color': 'var(--color-status-negative)'
     },
@@ -26,13 +29,13 @@ export const inputComponents = {
       'font-size': 'var(--text-content-c7)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.25rem'
+      'margin-bottom': '0.5rem'
     },
     '.aolda-input__message': {
       'font-size': 'var(--text-content-c7)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.25rem'
+      'margin-bottom': '0.5rem'
     },
     '.aolda-input__message[data-variant=\'error\']': {
       'color': 'var(--color-status-negative)',
@@ -47,14 +50,24 @@ export const inputComponents = {
       'display': 'inline-flex',
       'width': 'auto'
     },
-    '.aolda-input__control--width-default': {
-      'width': '17.8125rem'
+    '.aolda-input__control--size-small': {
+      'width': 'clamp(240px, 100%, 300px)'
+    },
+    '.aolda-input__control--size-medium': {
+      'width': 'clamp(320px, 100%, 400px)'
+    },
+    '.aolda-input__control--size-large': {
+      'width': 'clamp(400px, 100%, 500px)'
     },
     '.aolda-input__control--width-full': {
-      'width': '100%'
+      'width': '100%',
+      'min-width': 'unset',
+      'max-width': 'unset'
     },
     '.aolda-input__control--width-auto': {
-      'width': 'auto'
+      'width': 'auto',
+      'min-width': 'unset',
+      'max-width': 'unset'
     },
     '.aolda-input__field': {
       'width': '100%',
