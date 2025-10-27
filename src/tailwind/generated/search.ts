@@ -14,16 +14,29 @@ export const searchComponents = {
     '.aolda-search__dropdown-trigger': {
       'display': 'inline-flex',
       'align-items': 'center',
+      'position': 'relative',
       'gap': '0.5rem',
       'font-size': 'var(--text-content-c4)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'padding-inline': '1rem',
       'padding-block': '0.75rem',
-      'border-right': '1px solid var(--color-primary-600)',
+      'border-right': 'none',
+      'border-top-left-radius': '0.75rem',
+      'border-bottom-left-radius': '0.75rem',
       'background': 'transparent',
       'cursor': 'pointer',
       'transition': 'background-color 150ms ease, color 150ms ease'
+    },
+    '.aolda-search__dropdown-trigger::after': {
+      'content': '\'\'',
+      'position': 'absolute',
+      'top': '0.9375rem',
+      'bottom': '0.9375rem',
+      'right': '0',
+      'width': '1px',
+      'background-color': 'var(--color-primary-600)',
+      'pointer-events': 'none'
     },
     '.aolda-search__dropdown-trigger:hover': {
       'background-color': 'var(--color-grayscale-50)'
@@ -103,7 +116,19 @@ export const searchComponents = {
       'align-items': 'center',
       'justify-content': 'center',
       'padding': '0.75rem',
-      'border-radius': '0.75rem'
+      'background': 'var(--color-base-white)',
+      'border': 'none',
+      'color': 'var(--color-grayscale-600)',
+      'border-radius': '0.75rem',
+      'cursor': 'pointer',
+      'transition': 'color 150ms ease, background-color 150ms ease'
+    },
+    '.aolda-search__icon-trigger:hover': {
+      'background-color': 'var(--color-grayscale-50)'
+    },
+    '.aolda-search__icon-trigger:focus-visible': {
+      'outline': '2px solid transparent',
+      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-100)'
     }
   } as const;
 

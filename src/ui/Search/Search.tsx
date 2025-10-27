@@ -3,7 +3,6 @@ import { cva, type VariantProps } from 'class-variance-authority';
 
 import { cn } from '../../utils/cn';
 import { Icon } from '../../primitives/Icon';
-import { Button } from '../Button/Button';
 
 const searchVariants = cva('aolda-search');
 
@@ -67,7 +66,7 @@ const Search: React.FC<SearchProps> = ({
     onSearch?.(currentValue, variant === 'with-dropdown' ? currentSelectedOption : undefined);
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') {
       handleSearch();
     }
@@ -84,14 +83,14 @@ const Search: React.FC<SearchProps> = ({
 
   if (variant === 'icon-only') {
     return (
-      <Button
-        variant="grayscale-outline"
-        icon={<Icon name="search" size={24} />}
-        iconType="icon-only"
-        onClick={() => onSearch?.(currentValue)}
+      <button
+        type="button"
         className={cn('aolda-search__icon-trigger', className)}
+        onClick={() => onSearch?.(currentValue)}
         aria-label="Search"
-      />
+      >
+        <Icon name="search" size={24} aria-hidden="true" focusable="false" />
+      </button>
     );
   }
 
@@ -124,7 +123,7 @@ const Search: React.FC<SearchProps> = ({
         type="text"
         value={currentValue}
         onChange={handleInputChange}
-        onKeyPress={handleKeyPress}
+        onKeyDown={handleKeyDown}
         placeholder={placeholder}
         className={cn(searchInputVariants({ variant }))}
       />
