@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 0.0.6
+
+### Patch Changes
+
+- 5a496bb: fix: Input 컴포넌트 디자인 수정
+
 ## 0.0.5
 
 ### Patch Changes
