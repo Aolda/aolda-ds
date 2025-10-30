@@ -85,32 +85,26 @@ export const textareaComponents = {
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-textarea__control--state-default:focus-within': {
-      'border-color': 'var(--color-primary-600)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
+      'border-color': 'var(--color-primary-600)'
     },
     '.aolda-textarea__control--state-error': {
       'border-color': 'var(--color-status-negative)',
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-textarea__control--state-error:focus-within': {
-      'border-color': 'var(--color-status-negative)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-negative)'
+      'border-color': 'var(--color-status-negative)'
     },
     '.aolda-textarea__control--state-success': {
       'border-color': 'var(--color-status-positive)',
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-textarea__control--state-success:focus-within': {
-      'border-color': 'var(--color-status-positive)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-positive)'
+      'border-color': 'var(--color-status-positive)'
     },
     '.aolda-textarea__control--state-disabled': {
       'border-color': 'var(--color-grayscale-300)',
       'background-color': 'var(--color-grayscale-50)',
       'cursor': 'not-allowed'
-    },
-    '.aolda-textarea__control--state-disabled:focus-within': {
-      'box-shadow': 'none'
     },
     '.aolda-textarea__field': {
       'display': 'block',

@@ -23,8 +23,7 @@ export const radioComponents = {
       'cursor': 'pointer'
     },
     '.aolda-radio-control:focus-visible': {
-      'outline': '2px solid transparent',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
+      'outline': '2px solid transparent'
     },
     '.aolda-radio-control[data-disabled=\'true\']': {
       'cursor': 'not-allowed',

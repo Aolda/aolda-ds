@@ -13,7 +13,7 @@ export { Indicator, indicatorVariants } from './ui/Indicator/Indicator';
 export { Dropdown, DropdownTrigger, DropdownContent, DropdownItem } from './ui/Dropdown/Dropdown';
 
 export type { ButtonProps } from './ui/Button/Button';
-export type { BreadcrumbProps, BreadcrumbItem } from './ui/Breadcrumb/Breadcrumb';
+export type { BreadcrumbProps, BreadcrumbItem, BreadcrumbItemProps } from './ui/Breadcrumb/Breadcrumb';
 export type { InputProps } from './ui/Input/Input';
 export type { TextareaProps } from './ui/Textarea/Textarea';
 export type { ToggleProps } from './ui/Toggle/Toggle';

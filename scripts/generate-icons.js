@@ -46,7 +46,11 @@ async function generate() {
       ...svgoConfig,
     });
 
-    const baseSvg = optimized.data.replace(/width="[^"]*"\s*/g, '').replace(/height="[^"]*"\s*/g, '');
+    const baseSvg = optimized.data.replace(/<svg([^>]*)>/, (match, attrs) => {
+      const withoutWidth = attrs.replace(/\swidth="[^"]*"/, '');
+      const withoutHeight = withoutWidth.replace(/\sheight="[^"]*"/, '');
+      return `<svg${withoutHeight}>`;
+    });
 
     const withDynamicSize = baseSvg.replace('<svg', '<svg {...(size ? { width: size, height: size } : {})} {...props}');
 
@@ -62,7 +66,6 @@ async function generate() {
       .replace(/stroke-linejoin=/g, 'strokeLinejoin=')
       .replace(/fill-rule=/g, 'fillRule=')
       .replace(/clip-rule=/g, 'clipRule=')
-      .replace(/stroke-d=/g, 'd=')
       .replace(/\sclass=/g, ' className=');
 
     const component = `import type { SVGProps } from 'react';\n\nexport type IconProps = SVGProps<SVGSVGElement> & { size?: number };\n\nconst ${componentName} = ({ size, ...props }: IconProps) => (\n  ${reactified}\n);\n\nexport default ${componentName};\n`;

@@ -103,24 +103,21 @@ export const inputComponents = {
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-input__field--state-default:focus-visible': {
-      'border-color': 'var(--color-primary-600)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
+      'border-color': 'var(--color-primary-600)'
     },
     '.aolda-input__field--state-error': {
       'border-color': 'var(--color-status-negative)',
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-input__field--state-error:focus-visible': {
-      'border-color': 'var(--color-status-negative)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-negative)'
+      'border-color': 'var(--color-status-negative)'
     },
     '.aolda-input__field--state-success': {
       'border-color': 'var(--color-status-positive)',
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-input__field--state-success:focus-visible': {
-      'border-color': 'var(--color-status-positive)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-status-positive)'
+      'border-color': 'var(--color-status-positive)'
     },
     '.aolda-input__field--state-disabled': {
       'border-color': 'var(--color-grayscale-300)',

@@ -9,7 +9,7 @@ const meta = {
     layout: 'centered',
   },
   args: {
-    totalPages: 10,
+    totalPages: 100,
     variant: 'default',
     showNavigation: true,
     showMoreButton: true,

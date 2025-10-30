@@ -7,12 +7,12 @@ const tabsVariants = cva('aolda-tabs', {
   variants: {
     variant: {
       default: '',
-      'bottom-border-1': '',
-      'bottom-border-2': '',
-      'top-border-2': '',
+      'underline-light': '',
+      'underline-bold': '',
+      'overline-bold': '',
       filled: '',
       'filled-rounded': '',
-      'top-border-rounded': '',
+      'filled-rounded-edges': '',
     },
   },
   defaultVariants: {

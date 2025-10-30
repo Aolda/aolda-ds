@@ -18,8 +18,7 @@ export const toggleComponents = {
       'background-color': 'var(--color-primary-600)'
     },
     '.aolda-toggle:focus-visible': {
-      'outline': '2px solid transparent',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
+      'outline': '2px solid transparent'
     },
     '.aolda-toggle[disabled]': {
       'cursor': 'not-allowed',

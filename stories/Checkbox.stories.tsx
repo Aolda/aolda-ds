@@ -13,6 +13,7 @@ const meta = {
     checked: false,
     indeterminate: false,
     disabled: false,
+    tone: 'neutral',
   },
   argTypes: {
     checked: {
@@ -23,6 +24,10 @@ const meta = {
     },
     disabled: {
       control: 'boolean',
+    },
+    tone: {
+      control: { type: 'radio' },
+      options: ['neutral', 'primary'],
     },
   },
 } satisfies Meta<typeof Checkbox>;
@@ -35,9 +40,17 @@ export const Playground: Story = {
   args: {
     checked: false,
     indeterminate: false,
+    tone: 'neutral',
   },
 
-  render: ({ label = '동의합니다', checked = false, indeterminate = false, disabled = false, ...rest }) => {
+  render: ({
+    label = '동의합니다',
+    checked = false,
+    indeterminate = false,
+    disabled = false,
+    tone = 'neutral',
+    ...rest
+  }) => {
     const [value, setValue] = useState(checked);
     return (
       <Checkbox
@@ -46,6 +59,7 @@ export const Playground: Story = {
         checked={value}
         indeterminate={indeterminate}
         disabled={disabled}
+        tone={tone}
         onChange={() => setValue(!value)}
       />
     );

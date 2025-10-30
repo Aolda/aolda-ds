@@ -14,6 +14,7 @@ const Search = ({ size, ...props }: IconProps) => (
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
+      strokeWidth="1.5"
       d="m20 20-5.333-5.333M4 10.222a6.223 6.223 0 1 0 12.446 0 6.223 6.223 0 0 0-12.446 0"
     />
   </svg>

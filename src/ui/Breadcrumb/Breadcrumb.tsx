@@ -30,6 +30,8 @@ const stepVariants = cva('aolda-breadcrumb__step', {
   },
 });
 
+const BREADCRUMB_ITEM_MARKER = '__aoldaBreadcrumbItem';
+
 export interface BreadcrumbItem {
   id: string;
   label?: React.ReactNode;
@@ -39,10 +41,19 @@ export interface BreadcrumbItem {
   ariaLabel?: string;
 }
 
+export type BreadcrumbItemProps = Omit<BreadcrumbItem, 'label'> & {
+  label?: React.ReactNode;
+  children?: React.ReactNode;
+  current?: boolean;
+};
+
+type BreadcrumbSourceItem = BreadcrumbItem & { current?: boolean };
+
 export interface BreadcrumbProps extends VariantProps<typeof breadcrumbVariants> {
-  items: BreadcrumbItem[];
+  items?: BreadcrumbItem[];
   currentId?: string;
   className?: string;
+  children?: React.ReactNode;
 }
 
 type StepContentProps = React.HTMLAttributes<HTMLSpanElement> & {
@@ -50,7 +61,67 @@ type StepContentProps = React.HTMLAttributes<HTMLSpanElement> & {
   'data-icon-only'?: 'true' | 'false';
 };
 
-const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'bare', className }) => {
+const BreadcrumbItemComponent: React.FC<BreadcrumbItemProps> = () => null;
+
+(BreadcrumbItemComponent as React.FC & { [BREADCRUMB_ITEM_MARKER]?: boolean })[BREADCRUMB_ITEM_MARKER] = true;
+BreadcrumbItemComponent.displayName = 'Breadcrumb.Item';
+
+const isBreadcrumbItemElement = (child: React.ReactNode): child is React.ReactElement<BreadcrumbItemProps> =>
+  React.isValidElement(child) &&
+  Boolean((child.type as { [BREADCRUMB_ITEM_MARKER]?: boolean })[BREADCRUMB_ITEM_MARKER]);
+
+const extractItemsFromChildren = (children: React.ReactNode): BreadcrumbSourceItem[] => {
+  const extracted: BreadcrumbSourceItem[] = [];
+
+  React.Children.forEach(children, (child) => {
+    if (!isBreadcrumbItemElement(child)) {
+      return;
+    }
+
+    const { id, icon, href, onClick, ariaLabel, label, children: childLabel, current } = child.props;
+
+    if (!id) return;
+
+    extracted.push({
+      id,
+      icon,
+      href,
+      onClick,
+      ariaLabel,
+      label: childLabel ?? label,
+      current,
+    });
+  });
+
+  return extracted;
+};
+
+type NormalizedItem = BreadcrumbItem & { isCurrent: boolean };
+
+const BreadcrumbRoot: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'bare', className, children }) => {
+  const childItems = React.useMemo(() => extractItemsFromChildren(children), [children]);
+
+  const sourceItems: BreadcrumbSourceItem[] =
+    childItems.length > 0
+      ? childItems
+      : (items ?? []).map((item) => ({
+          ...item,
+        }));
+
+  const fallbackCurrentIndex = sourceItems.length > 0 ? sourceItems.length - 1 : -1;
+
+  const normalizedItems: NormalizedItem[] = sourceItems.map((item, index) => {
+    const { current, ...rest } = item;
+    const isCurrent =
+      typeof current === 'boolean'
+        ? current
+        : currentId !== undefined
+          ? item.id === currentId
+          : index === fallbackCurrentIndex;
+
+    return { ...rest, isCurrent };
+  });
+
   const renderStepContent = (item: BreadcrumbItem, isCurrent: boolean) => {
     const hasLabel = item.label !== undefined && item.label !== null && item.label !== '';
     const hasIcon = item.icon !== undefined && item.icon !== null;
@@ -111,9 +182,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'ba
   return (
     <nav aria-label="Breadcrumb" className={cn(breadcrumbVariants({ variant }), className)}>
       <ol className="aolda-breadcrumb__list">
-        {items.map((item, index) => {
-          const isCurrent = currentId ? item.id === currentId : index === items.length - 1;
-
+        {normalizedItems.map((item, index) => {
           return (
             <li key={item.id} className="aolda-breadcrumb__item">
               {index > 0 && (
@@ -122,7 +191,7 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'ba
                 </span>
               )}
 
-              {renderStepContent(item, isCurrent)}
+              {renderStepContent(item, item.isCurrent)}
             </li>
           );
         })}
@@ -131,6 +200,14 @@ const Breadcrumb: React.FC<BreadcrumbProps> = ({ items, currentId, variant = 'ba
   );
 };
 
+BreadcrumbRoot.displayName = 'Breadcrumb';
+
+type BreadcrumbComponent = React.FC<BreadcrumbProps> & {
+  Item: React.FC<BreadcrumbItemProps>;
+};
+
+const Breadcrumb = BreadcrumbRoot as BreadcrumbComponent;
+Breadcrumb.Item = BreadcrumbItemComponent;
 Breadcrumb.displayName = 'Breadcrumb';
 
 export { Breadcrumb, breadcrumbVariants };

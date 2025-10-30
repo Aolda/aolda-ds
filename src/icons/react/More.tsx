@@ -10,7 +10,7 @@ const More = ({ size, ...props }: IconProps) => (
     fill="none"
     viewBox="0 0 24 24"
   >
-    <path stroke="currentColor" strokeLinecap="round" d="M7.305 11.995v.01m4.7-.01v.01m4.7-.01v.01" />
+    <path stroke="currentColor" strokeLinecap="round" strokeWidth="3" d="M7.305 11.995v.01m4.7-.01v.01m4.7-.01v.01" />
   </svg>
 );
 

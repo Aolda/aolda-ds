@@ -9,9 +9,14 @@ const checkboxVariants = cva('aolda-checkbox-control', {
     size: {
       default: '',
     },
+    tone: {
+      neutral: '',
+      primary: 'aolda-checkbox-control--tone-primary',
+    },
   },
   defaultVariants: {
     size: 'default',
+    tone: 'neutral',
   },
 });
 
@@ -23,7 +28,7 @@ export interface CheckboxProps
 }
 
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
-  ({ className, size, label, indeterminate = false, id, disabled, ...props }, ref) => {
+  ({ className, size, tone, label, indeterminate = false, id, disabled, ...props }, ref) => {
     const checkboxId = id || `checkbox-${Math.random().toString(36).substring(2, 11)}`;
 
     const isDisabled = disabled;
@@ -37,7 +42,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
           <input type="checkbox" id={checkboxId} className="aolda-sr-only" disabled={disabled} ref={ref} {...props} />
           <label
             htmlFor={checkboxId}
-            className={cn(checkboxVariants({ size, className }))}
+            className={cn(checkboxVariants({ size, tone, className }))}
             data-state={state}
             data-disabled={isDisabled ? 'true' : 'false'}
           >
