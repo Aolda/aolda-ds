@@ -25,8 +25,7 @@ export const checkboxComponents = {
       'cursor': 'pointer'
     },
     '.aolda-checkbox-control:focus-visible': {
-      'outline': '2px solid transparent',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-500)'
+      'outline': '2px solid transparent'
     },
     '.aolda-checkbox-control[data-state=\'checked\']': {
       'background-color': 'var(--color-base-black)',
@@ -35,6 +34,16 @@ export const checkboxComponents = {
     },
     '.aolda-checkbox-control[data-state=\'indeterminate\']': {
       'background-color': 'var(--color-base-black)',
+      'border-color': 'transparent',
+      'color': 'var(--color-base-white)'
+    },
+    '.aolda-checkbox-control--tone-primary[data-state=\'checked\']': {
+      'background-color': 'var(--color-primary-600)',
+      'border-color': 'transparent',
+      'color': 'var(--color-base-white)'
+    },
+    '.aolda-checkbox-control--tone-primary[data-state=\'indeterminate\']': {
+      'background-color': 'var(--color-primary-600)',
       'border-color': 'transparent',
       'color': 'var(--color-base-white)'
     },

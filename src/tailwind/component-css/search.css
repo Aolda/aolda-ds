@@ -12,9 +12,6 @@
 
 .aolda-search:focus-within {
   border-color: var(--color-primary-600);
-  box-shadow:
-    0 0 0 2px var(--color-base-white),
-    0 0 0 4px var(--color-primary-100);
 }
 
 .aolda-search__dropdown-trigger {
@@ -153,7 +150,4 @@
 
 .aolda-search__icon-trigger:focus-visible {
   outline: 2px solid transparent;
-  box-shadow:
-    0 0 0 2px var(--color-base-white),
-    0 0 0 4px var(--color-primary-100);
 }

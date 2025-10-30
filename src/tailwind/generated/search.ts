@@ -8,8 +8,7 @@ export const searchComponents = {
       'transition': 'border-color 150ms ease, box-shadow 150ms ease'
     },
     '.aolda-search:focus-within': {
-      'border-color': 'var(--color-primary-600)',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-100)'
+      'border-color': 'var(--color-primary-600)'
     },
     '.aolda-search__dropdown-trigger': {
       'display': 'inline-flex',
@@ -127,8 +126,7 @@ export const searchComponents = {
       'background-color': 'var(--color-grayscale-50)'
     },
     '.aolda-search__icon-trigger:focus-visible': {
-      'outline': '2px solid transparent',
-      'box-shadow': '0 0 0 2px var(--color-base-white), 0 0 0 4px var(--color-primary-100)'
+      'outline': '2px solid transparent'
     }
   } as const;
 

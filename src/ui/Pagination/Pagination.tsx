@@ -27,60 +27,209 @@ const Pagination: React.FC<PaginationProps> = ({
   showMoreButton = true,
   className,
 }) => {
-  const getVisiblePages = () => {
-    const boundaryCount = 1;
-    const siblingCount = 2;
+  const WINDOW_SLOT_COUNT = 5;
 
-    if (totalPages <= 2 * boundaryCount + 2 * siblingCount + 1) {
-      return Array.from({ length: totalPages }, (_, i) => i + 1);
+  const getLayout = () => {
+    type EdgeItem = number | 'more-start' | 'more-end';
+    type PageItem = number | 'more-start' | 'more-end';
+
+    if (totalPages <= 0) {
+      return {
+        mode: 'free' as const,
+        leading: [] as EdgeItem[],
+        window: [] as number[],
+        trailing: [] as EdgeItem[],
+        pages: [] as PageItem[],
+        slotCount: WINDOW_SLOT_COUNT,
+        trackShift: 0,
+      };
     }
 
-    let start = Math.max(2, currentPage - siblingCount);
-    let end = Math.min(totalPages - 1, currentPage + siblingCount);
+    const slotCount = Math.min(WINDOW_SLOT_COUNT, totalPages);
+    const nearEndThreshold = Math.max(totalPages - WINDOW_SLOT_COUNT + 1, WINDOW_SLOT_COUNT);
+    const isNearStart = currentPage < WINDOW_SLOT_COUNT;
+    const isNearEnd = currentPage > nearEndThreshold;
+    const canUseFixedWindow = totalPages > WINDOW_SLOT_COUNT && !isNearStart && !isNearEnd;
 
-    const windowSize = end - start + 1;
-    const targetSize = Math.min(2 * siblingCount + 1, totalPages - 2);
+    if (!canUseFixedWindow) {
+      const pages: PageItem[] = [];
+      let rangeStart: number | undefined;
+      let rangeEnd: number | undefined;
 
-    if (windowSize < targetSize) {
-      const shortage = targetSize - windowSize;
+      if (totalPages <= WINDOW_SLOT_COUNT) {
+        for (let page = 1; page <= totalPages; page += 1) {
+          pages.push(page);
+        }
+        rangeStart = totalPages > 0 ? 1 : undefined;
+        rangeEnd = totalPages > 0 ? totalPages : undefined;
+      } else if (isNearStart) {
+        const endPage = Math.min(WINDOW_SLOT_COUNT, totalPages);
 
-      if (start > 2) {
-        const leftExtend = Math.min(shortage, start - 2);
-        start -= leftExtend;
+        for (let page = 1; page <= endPage; page += 1) {
+          pages.push(page);
+        }
+
+        if (endPage < totalPages) {
+          if (endPage < totalPages - 1) {
+            pages.push('more-end');
+          }
+          pages.push(totalPages);
+        }
+
+        rangeStart = 1;
+        rangeEnd = endPage;
+      } else {
+        const startPage = Math.max(totalPages - WINDOW_SLOT_COUNT + 1, 1);
+
+        if (startPage > 1) {
+          pages.push(1);
+          if (startPage > 2) {
+            pages.push('more-start');
+          }
+        }
+
+        for (let page = startPage; page <= totalPages; page += 1) {
+          pages.push(page);
+        }
+
+        rangeStart = startPage;
+        rangeEnd = totalPages;
       }
-      if (end < totalPages - 1) {
-        const rightExtend = Math.min(shortage - (start === 2 ? shortage : 0), totalPages - 1 - end);
-        end += rightExtend;
+
+      const windowPages =
+        rangeStart !== undefined && rangeEnd !== undefined
+          ? Array.from({ length: rangeEnd - rangeStart + 1 }, (_, index) => rangeStart + index)
+          : [];
+
+      return {
+        mode: 'free' as const,
+        leading: [] as EdgeItem[],
+        window: windowPages,
+        trailing: [] as EdgeItem[],
+        pages,
+        slotCount: windowPages.length || WINDOW_SLOT_COUNT,
+        trackShift: 0,
+        rangeStart,
+        rangeEnd,
+      };
+    }
+
+    const halfWindow = Math.floor(WINDOW_SLOT_COUNT / 2);
+    let windowStart = currentPage - halfWindow;
+    let windowEnd = currentPage + halfWindow;
+
+    if (windowStart < 2) {
+      windowEnd += 2 - windowStart;
+      windowStart = 2;
+    }
+
+    if (windowEnd > totalPages - 1) {
+      const offset = windowEnd - (totalPages - 1);
+      windowStart = Math.max(2, windowStart - offset);
+      windowEnd = totalPages - 1;
+    }
+
+    const windowPages: number[] = [];
+    for (let page = windowStart; page <= windowEnd; page += 1) {
+      if (page > 1 && page < totalPages) {
+        windowPages.push(page);
       }
     }
 
-    const range: Array<number | 'more-start' | 'more-end'> = [];
-    range.push(1);
+    const leading: EdgeItem[] = [];
+    const trailing: EdgeItem[] = [];
 
-    if (start > 2) {
-      range.push('more-start');
+    if (windowPages[0] > 2) {
+      leading.push(1, 'more-start');
+    } else {
+      leading.push(1);
     }
 
-    for (let i = start; i <= end; i += 1) {
-      range.push(i);
+    if (windowPages[windowPages.length - 1] < totalPages - 1) {
+      trailing.push('more-end', totalPages);
+    } else {
+      trailing.push(totalPages);
     }
 
-    if (end < totalPages - 1) {
-      range.push('more-end');
-    }
+    const activeIndex = windowPages.indexOf(currentPage);
+    const centerIndex = Math.floor(WINDOW_SLOT_COUNT / 2);
+    const trackShift = centerIndex - (activeIndex === -1 ? centerIndex : activeIndex);
 
-    if (totalPages > 1) {
-      range.push(totalPages);
-    }
-
-    return range;
+    return {
+      mode: 'fixed' as const,
+      leading,
+      window: windowPages,
+      trailing,
+      pages: [] as PageItem[],
+      slotCount: WINDOW_SLOT_COUNT,
+      trackShift,
+      rangeStart: windowPages[0],
+      rangeEnd: windowPages[windowPages.length - 1],
+    };
   };
 
-  const visiblePages = getVisiblePages();
+  const {
+    mode,
+    leading,
+    window: windowPages,
+    trailing,
+    pages,
+    slotCount,
+    trackShift,
+    rangeStart,
+    rangeEnd,
+  } = getLayout();
+  const firstWindowPage = rangeStart;
+  const lastWindowPage = rangeEnd;
   const canGoPrevious = currentPage > 1;
   const canGoNext = currentPage < totalPages;
 
   const pageVariant = variant === 'filled' ? 'filled' : variant === 'underlined' ? 'underlined' : 'default';
+
+  const renderEdgeItem = (
+    page: number | 'more-start' | 'more-end',
+    index: number,
+    position: 'leading' | 'trailing' | 'free',
+  ) => {
+    if (page === 'more-start' || page === 'more-end') {
+      if (!showMoreButton) {
+        return (
+          <span key={`${position}-ellipsis-${index}`} className="aolda-pagination__ellipsis">
+            ...
+          </span>
+        );
+      }
+
+      const targetPage =
+        page === 'more-start'
+          ? Math.max(1, (firstWindowPage ?? currentPage) - WINDOW_SLOT_COUNT)
+          : Math.min(totalPages, (lastWindowPage ?? currentPage) + WINDOW_SLOT_COUNT);
+
+      return (
+        <button
+          key={`${position}-more-${index}`}
+          className="aolda-pagination__more-button"
+          onClick={() => onPageChange(targetPage)}
+        >
+          <Icon name="more" size={24} />
+        </button>
+      );
+    }
+
+    const isActive = currentPage === page;
+
+    return (
+      <button
+        key={`${position}-page-${page}`}
+        className={cn(pageButtonVariants())}
+        data-variant={pageVariant}
+        data-active={isActive ? 'true' : 'false'}
+        onClick={() => onPageChange(page)}
+      >
+        {page}
+      </button>
+    );
+  };
 
   return (
     <div className={cn(paginationVariants(), className)}>
@@ -98,41 +247,71 @@ const Pagination: React.FC<PaginationProps> = ({
       {showNavigation && <div className="aolda-pagination__spacer" />}
 
       <div className="aolda-pagination__pages">
-        {visiblePages.map((page, index) => {
-          if (page === 'more-start' || page === 'more-end') {
-            return showMoreButton ? (
-              <button
-                key={`more-${index}`}
-                className="aolda-pagination__more-button"
-                onClick={() => {
-                  const targetPage =
-                    page === 'more-start' ? Math.max(1, currentPage - 5) : Math.min(totalPages, currentPage + 5);
-                  onPageChange(targetPage);
-                }}
-              >
-                <Icon name="more" size={24} />
-              </button>
-            ) : (
-              <span key={`dots-${index}`} className="aolda-pagination__ellipsis">
-                ...
-              </span>
-            );
-          }
+        {mode === 'fixed' && leading.length > 0 && (
+          <div className="aolda-pagination__side aolda-pagination__side--leading">
+            {leading.map((page, index) => renderEdgeItem(page, index, 'leading'))}
+          </div>
+        )}
 
-          const isActive = currentPage === page;
+        {mode === 'fixed' ? (
+          <div
+            className="aolda-pagination__window"
+            data-variant={pageVariant}
+            style={
+              {
+                '--aolda-pagination-slot-count': String(Math.max(slotCount, 1)),
+                '--aolda-pagination-track-shift': String(trackShift),
+              } as React.CSSProperties
+            }
+          >
+            <span className="aolda-pagination__highlight" aria-hidden="true" />
+            <div className="aolda-pagination__track">
+              {windowPages.map((page) => {
+                const isActive = currentPage === page;
 
-          return (
-            <button
-              key={page}
-              className={cn(pageButtonVariants())}
-              data-variant={pageVariant}
-              data-active={isActive ? 'true' : 'false'}
-              onClick={() => onPageChange(page)}
-            >
-              {page}
-            </button>
-          );
-        })}
+                return (
+                  <button
+                    key={`window-page-${page}`}
+                    className={cn(pageButtonVariants(), 'aolda-pagination__page-button--window')}
+                    data-variant={pageVariant}
+                    data-active={isActive ? 'true' : 'false'}
+                    onClick={() => onPageChange(page)}
+                  >
+                    {page}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
+          <div className="aolda-pagination__free">
+            {pages.map((page, index) => {
+              if (page === 'more-start' || page === 'more-end') {
+                return renderEdgeItem(page, index, 'free');
+              }
+
+              const isActive = currentPage === page;
+
+              return (
+                <button
+                  key={`free-page-${page}`}
+                  className={cn(pageButtonVariants())}
+                  data-variant={pageVariant}
+                  data-active={isActive ? 'true' : 'false'}
+                  onClick={() => onPageChange(page)}
+                >
+                  {page}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {mode === 'fixed' && trailing.length > 0 && (
+          <div className="aolda-pagination__side aolda-pagination__side--trailing">
+            {trailing.map((page, index) => renderEdgeItem(page, index, 'trailing'))}
+          </div>
+        )}
       </div>
 
       {showNavigation && <div className="aolda-pagination__spacer" />}

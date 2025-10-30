@@ -26,8 +26,7 @@ export const buttonComponents = {
       'justify-content': 'center'
     },
     '.aolda-btn:focus-visible': {
-      'outline': '2px solid transparent',
-      'box-shadow': '0 0 0 2px var(--color-primary-500), 0 0 0 4px var(--color-base-white)'
+      'outline': '2px solid transparent'
     },
     '.aolda-btn:disabled': {
       'cursor': 'not-allowed',

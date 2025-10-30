@@ -44,7 +44,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {
   render: (args) => {
-    const fallbackId = args.items.length > 0 ? args.items[args.items.length - 1]?.id : undefined;
+    const { items: providedItems, ...rest } = args;
+    const argItems = (providedItems ?? items).map((item) => ({ ...item }));
+    const fallbackId = argItems.length > 0 ? argItems[argItems.length - 1]?.id : undefined;
     const [currentId, setCurrentId] = useState<string | undefined>(args.currentId ?? fallbackId);
 
     useEffect(() => {
@@ -53,15 +55,29 @@ export const Playground: Story = {
       }
     }, [args.currentId]);
 
-    const itemsWithOnClick = args.items.map((item) => ({
-      ...item,
-      href: undefined,
-      onClick: () => {
-        setCurrentId(item.id);
-        item.onClick?.();
-      },
-    }));
+    const handleSelect = (id: string, callback?: () => void) => {
+      setCurrentId(id);
+      callback?.();
+    };
 
-    return <Breadcrumb {...args} currentId={currentId} items={itemsWithOnClick} />;
+    return (
+      <Breadcrumb {...rest} currentId={currentId}>
+        {argItems.map((item) => {
+          const handleClick = item.onClick ? () => handleSelect(item.id, item.onClick) : undefined;
+
+          return (
+            <Breadcrumb.Item
+              key={item.id}
+              id={item.id}
+              icon={item.icon}
+              ariaLabel={item.ariaLabel}
+              onClick={handleClick}
+            >
+              {item.label}
+            </Breadcrumb.Item>
+          );
+        })}
+      </Breadcrumb>
+    );
   },
 };
