@@ -1,5 +1,15 @@
 # @aolda/ui
 
+## 0.0.8
+
+### Patch Changes
+
+- 7335b7c: fix: Tab 컴포넌트 스타일 및 Variant 네이밍 수정
+- 7335b7c: fix: Breadcrumb 합성 컴포넌트로 구조 변경
+- 7335b7c: fix: 체크박스 primary 배경 타입 추가
+- 7335b7c: fix: 포커스 스타일 수정
+- 7335b7c: fix: 고정 윈도우·엣지 모드 분리로 페이지네이션 전환 개선
+
 ## 0.0.7
 
 ### Patch Changes
