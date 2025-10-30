@@ -1,5 +1,12 @@
 # @aolda/ui
 
+## 0.0.7
+
+### Patch Changes
+
+- 6fb284a: feat: Textarea 컴포넌트 추가
+- 6fb284a: feat: Dropdown 컴포넌트 추가
+
 ## 0.0.6
 
 ### Patch Changes
