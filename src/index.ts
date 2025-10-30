@@ -1,6 +1,7 @@
 export { Button, buttonVariants } from './ui/Button/Button';
 export { Breadcrumb, breadcrumbVariants } from './ui/Breadcrumb/Breadcrumb';
 export { Input, inputVariants } from './ui/Input/Input';
+export { Textarea, textareaVariants } from './ui/Textarea/Textarea';
 export { Toggle, toggleVariants } from './ui/Toggle/Toggle';
 export { Radio, RadioGroup, radioVariants } from './ui/Radio/Radio';
 export { Label, labelVariants } from './ui/Label/Label';
@@ -9,10 +10,12 @@ export { Tabs, Tab, tabsVariants, tabVariants } from './ui/Tab/Tab';
 export { Pagination, paginationVariants } from './ui/Pagination/Pagination';
 export { Search, searchVariants } from './ui/Search/Search';
 export { Indicator, indicatorVariants } from './ui/Indicator/Indicator';
+export { Dropdown, DropdownTrigger, DropdownContent, DropdownItem } from './ui/Dropdown/Dropdown';
 
 export type { ButtonProps } from './ui/Button/Button';
 export type { BreadcrumbProps, BreadcrumbItem } from './ui/Breadcrumb/Breadcrumb';
 export type { InputProps } from './ui/Input/Input';
+export type { TextareaProps } from './ui/Textarea/Textarea';
 export type { ToggleProps } from './ui/Toggle/Toggle';
 export type { RadioProps, RadioGroupProps } from './ui/Radio/Radio';
 export type { LabelProps } from './ui/Label/Label';
@@ -21,6 +24,12 @@ export type { TabsProps, TabProps, TabItem } from './ui/Tab/Tab';
 export type { PaginationProps } from './ui/Pagination/Pagination';
 export type { SearchProps, SearchOption } from './ui/Search/Search';
 export type { IndicatorProps, IndicatorStep } from './ui/Indicator/Indicator';
+export type {
+  DropdownProps,
+  DropdownTriggerProps,
+  DropdownContentProps,
+  DropdownItemProps,
+} from './ui/Dropdown/Dropdown';
 
 export { cn } from './utils/cn';
 export * from './utils';
