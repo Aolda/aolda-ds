@@ -10,6 +10,8 @@
 @import '../src/tailwind/component-css/pagination.css';
 @import '../src/tailwind/component-css/radio.css';
 @import '../src/tailwind/component-css/search.css';
+@import '../src/tailwind/component-css/dropdown.css';
+@import '../src/tailwind/component-css/textarea.css';
 @import '../src/tailwind/component-css/tab.css';
 @import '../src/tailwind/component-css/toggle.css';
 
