@@ -1,5 +1,12 @@
 # @aolda/ui
 
+## 0.1.0
+
+### Minor Changes
+
+- a47062d: feat: Progress 컴포넌트 추가
+- a47062d: feat: Badge 컴포넌트 추가
+
 ## 0.0.8
 
 ### Patch Changes
