@@ -1,6 +1,7 @@
 @import '../styles.css';
 @import 'tailwindcss';
 @import '../src/tailwind/component-css/common.css';
+@import '../src/tailwind/component-css/badge.css';
 @import '../src/tailwind/component-css/button.css';
 @import '../src/tailwind/component-css/breadcrumb.css';
 @import '../src/tailwind/component-css/checkbox.css';
@@ -8,6 +9,7 @@
 @import '../src/tailwind/component-css/input.css';
 @import '../src/tailwind/component-css/label.css';
 @import '../src/tailwind/component-css/pagination.css';
+@import '../src/tailwind/component-css/progress.css';
 @import '../src/tailwind/component-css/radio.css';
 @import '../src/tailwind/component-css/search.css';
 @import '../src/tailwind/component-css/dropdown.css';

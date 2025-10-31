@@ -1,3 +1,4 @@
+import { badgeComponents } from './badge';
 import { breadcrumbComponents } from './breadcrumb';
 import { buttonComponents } from './button';
 import { checkboxComponents } from './checkbox';
@@ -7,6 +8,7 @@ import { indicatorComponents } from './indicator';
 import { inputComponents } from './input';
 import { labelComponents } from './label';
 import { paginationComponents } from './pagination';
+import { progressComponents } from './progress';
 import { radioComponents } from './radio';
 import { searchComponents } from './search';
 import { tabComponents } from './tab';
@@ -14,6 +16,7 @@ import { textareaComponents } from './textarea';
 import { toggleComponents } from './toggle';
 
 export const componentStyles = {
+  ...badgeComponents,
   ...breadcrumbComponents,
   ...buttonComponents,
   ...checkboxComponents,
@@ -23,6 +26,7 @@ export const componentStyles = {
   ...inputComponents,
   ...labelComponents,
   ...paginationComponents,
+  ...progressComponents,
   ...radioComponents,
   ...searchComponents,
   ...tabComponents,
