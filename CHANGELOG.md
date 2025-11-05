@@ -1,5 +1,16 @@
 # @aolda/ui
 
+## 0.2.0
+
+### Minor Changes
+
+- 7a0dbbb: feat: Table 컴포넌트 추가
+- 7a0dbbb: feat: Modal 컴포넌트 추가
+
+### Patch Changes
+
+- 7a0dbbb: docs: README 사용 예시와 안내 개선
+
 ## 0.1.0
 
 ### Minor Changes
