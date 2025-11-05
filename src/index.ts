@@ -13,6 +13,8 @@ export { Search, searchVariants } from './ui/Search/Search';
 export { Indicator, indicatorVariants } from './ui/Indicator/Indicator';
 export { Progress, progressVariants } from './ui/Progress/Progress';
 export { Dropdown, DropdownTrigger, DropdownContent, DropdownItem } from './ui/Dropdown/Dropdown';
+export { Modal, ModalTrigger, ModalContent, ModalOverlay, ModalClose } from './ui/Modal/Modal';
+export { Table, TableHeader, TableBody, TableRow, TableHeadCell, TableCell } from './ui/Table/Table';
 
 export type { ButtonProps } from './ui/Button/Button';
 export type { BadgeProps } from './ui/Badge/Badge';
@@ -34,6 +36,21 @@ export type {
   DropdownContentProps,
   DropdownItemProps,
 } from './ui/Dropdown/Dropdown';
+export type {
+  ModalProps,
+  ModalTriggerProps,
+  ModalContentProps,
+  ModalOverlayProps,
+  ModalCloseProps,
+} from './ui/Modal/Modal';
+export type {
+  TableProps,
+  TableHeaderProps,
+  TableBodyProps,
+  TableRowProps,
+  TableHeadCellProps,
+  TableCellProps,
+} from './ui/Table/Table';
 
 export { cn } from './utils/cn';
 export * from './utils';
