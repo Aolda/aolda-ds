@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 1.0.0
+
+### Major Changes
+
+- b1106b3: feat: 컴포넌트별 번들과 서브패스 추가
+
 ## 0.2.0
 
 ### Minor Changes
