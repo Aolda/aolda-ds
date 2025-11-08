@@ -43,7 +43,7 @@ build:
   stage: build
   <<: *pnpm_setup
   script:
-    - pnpm build
+    - NODE_OPTIONS=--max-old-space-size=6144 pnpm build
   artifacts:
     paths:
       - dist
