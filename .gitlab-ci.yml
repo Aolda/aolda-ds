@@ -14,6 +14,7 @@ variables:
   # ❗ PATH는 전역에서 덮어쓰지 않음 (헬퍼 바이너리 경로 보존)
   NPM_CONFIG_FUND: "false"
   NPM_CONFIG_AUDIT: "false"
+  NODE_OPTIONS: "--max-old-space-size=6144"
 
 cache:
   key: $CI_COMMIT_REF_SLUG
@@ -43,7 +44,7 @@ build:
   stage: build
   <<: *pnpm_setup
   script:
-    - NODE_OPTIONS=--max-old-space-size=6144 pnpm build
+    - pnpm build
   artifacts:
     paths:
       - dist
