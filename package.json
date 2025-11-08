@@ -20,9 +20,14 @@
     },
     "./styles.css": "./styles.css",
     "./tailwind": {
-      "types": "./dist/tailwind/plugin.d.ts",
-      "import": "./dist/tailwind/plugin.mjs",
-      "require": "./dist/tailwind/plugin.js"
+      "types": "./dist/tailwind/index.d.ts",
+      "import": "./dist/tailwind/index.mjs",
+      "require": "./dist/tailwind/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.mjs",
+      "require": "./dist/*/index.js"
     }
   },
   "scripts": {
