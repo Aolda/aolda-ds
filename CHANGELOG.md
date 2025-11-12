@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 1.1.0
+
+### Minor Changes
+
+- a5341ab: fix: Input 컴포넌트 아이콘 인터랙티브 슬롯 추가
+
 ## 1.0.0
 
 ### Major Changes
