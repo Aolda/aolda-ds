@@ -32,6 +32,7 @@ export interface InputProps
   success?: string;
   required?: boolean;
   icon?: React.ReactNode;
+  iconInteractive?: boolean;
   button?: React.ReactNode;
   width?: 'auto' | 'full' | 'default';
 }
@@ -49,6 +50,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       success,
       required,
       icon,
+      iconInteractive = false,
       id,
       disabled,
       ...props
@@ -122,6 +124,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             <div
               className={cn(
                 'aolda-input__icon',
+                iconInteractive && 'aolda-input__icon--interactive',
                 computedSize === 'small' && 'aolda-input__icon--size-small',
                 computedSize === 'medium' && 'aolda-input__icon--size-medium',
                 computedSize === 'large' && 'aolda-input__icon--size-large',
