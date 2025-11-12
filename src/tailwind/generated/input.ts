@@ -135,6 +135,9 @@ export const inputComponents = {
       'pointer-events': 'none',
       'color': 'var(--color-grayscale-600)'
     },
+    '.aolda-input__icon--interactive': {
+      'pointer-events': 'auto'
+    },
     '.aolda-input__icon--size-small': {
       'right': '0.75rem'
     },
