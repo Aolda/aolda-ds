@@ -6,14 +6,8 @@ export const radioComponents = {
     },
     '.aolda-radio-row': {
       'display': 'inline-flex',
-      'align-items': 'center',
-      'gap': '0.5rem',
-      'min-height': '1.5rem'
-    },
-    '.aolda-radio-row > div:first-child': {
-      'display': 'inline-flex',
-      'align-items': 'center',
-      'height': '1.5rem'
+      'align-items': 'flex-start',
+      'gap': '0.5rem'
     },
     '.aolda-radio-control': {
       'position': 'relative',
@@ -22,7 +16,6 @@ export const radioComponents = {
       'justify-content': 'center',
       'width': '1.5rem',
       'height': '1.5rem',
-      'box-sizing': 'border-box',
       'border-radius': '9999px',
       'border': '2px solid var(--color-grayscale-600)',
       'background-color': 'var(--color-base-white)',
@@ -48,11 +41,8 @@ export const radioComponents = {
       'opacity': '1'
     },
     '.aolda-radio-label': {
-      'display': 'inline-flex',
-      'align-items': 'center',
-      'height': '1.5rem',
       'font-size': 'var(--text-title-h4)',
-      'line-height': '1',
+      'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'cursor': 'pointer',
       'user-select': 'none'

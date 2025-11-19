@@ -5,7 +5,6 @@
   align-items: center;
   justify-content: center;
   gap: 0.25rem; /* 4px */
-  height: 2rem; /* 32px */
   border-radius: 0.25rem; /* 4px */
   padding-inline: 0.5rem; /* 8px */
   padding-block: 0.25rem; /* 4px */
@@ -35,7 +34,7 @@
 .aolda-badge[data-icon-only='true'] {
   padding: 0.25rem; /* 4px */
   min-width: 2rem; /* 32px including padding */
-  height: 2rem;
+  min-height: 2rem;
   gap: 0;
 }
 
