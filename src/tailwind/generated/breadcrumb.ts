@@ -5,15 +5,14 @@ export const breadcrumbComponents = {
       'gap': '0.75rem'
     },
     '.aolda-breadcrumb--variant-contained': {
-      'padding-block': '0.75rem',
+      'padding-block': '0.5rem',
       'padding-inline': '0.5rem',
       'border': '1px solid var(--color-grayscale-400)',
       'border-radius': '0.75rem',
       'background-color': 'var(--color-base-white)'
     },
     '.aolda-breadcrumb--variant-highlight': {
-      'padding-block': '0.75rem',
-      'padding-inline': '0.5rem'
+      'padding': '0.5rem'
     },
     '.aolda-breadcrumb__list': {
       'display': 'flex',
@@ -66,12 +65,12 @@ export const breadcrumbComponents = {
     '.aolda-breadcrumb__step--variant-highlight': {
       'padding-inline': '1rem',
       'padding-block': '0.5rem',
-      'min-height': '2rem',
+      'height': '2.5rem',
       'border-radius': '0.75rem',
       'background-color': 'transparent'
     },
     '.aolda-breadcrumb__step--variant-highlight[data-current=\'true\']': {
-      'background-color': 'var(--color-primary-600)',
+      'background-color': 'var(--color-primary-500)',
       'color': 'var(--color-base-white)'
     },
     '.aolda-breadcrumb__step-link': {
