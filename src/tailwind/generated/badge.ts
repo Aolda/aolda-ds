@@ -5,6 +5,7 @@ export const badgeComponents = {
       'align-items': 'center',
       'justify-content': 'center',
       'gap': '0.25rem',
+      'height': '2rem',
       'border-radius': '0.25rem',
       'padding-inline': '0.5rem',
       'padding-block': '0.25rem',
@@ -31,7 +32,7 @@ export const badgeComponents = {
     '.aolda-badge[data-icon-only=\'true\']': {
       'padding': '0.25rem',
       'min-width': '2rem',
-      'min-height': '2rem',
+      'height': '2rem',
       'gap': '0'
     },
     '.aolda-badge[data-icon-only=\'true\'] .aolda-badge__icon': {

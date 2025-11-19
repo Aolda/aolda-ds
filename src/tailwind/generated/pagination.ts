@@ -6,7 +6,7 @@ export const paginationComponents = {
       'user-select': 'none',
       '--aolda-pagination-slot-count': '5',
       '--aolda-pagination-slot-width': '2.5rem',
-      '--aolda-pagination-slot-height': '2.5rem',
+      '--aolda-pagination-slot-height': '2rem',
       '--aolda-pagination-slot-gap': '0.5rem',
       '--aolda-pagination-window-radius': '0.5rem',
       '--aolda-pagination-track-shift': '0'
