@@ -6,7 +6,7 @@
 }
 
 .aolda-breadcrumb--variant-contained {
-  padding-block: 0.5rem; /* py-2 */
+  padding-block: 0.75rem; /* py-3 */
   padding-inline: 0.5rem; /* px-2 */
   border: 1px solid var(--color-grayscale-400);
   border-radius: 0.75rem; /* rounded-lg */
@@ -14,7 +14,8 @@
 }
 
 .aolda-breadcrumb--variant-highlight {
-  padding: 0.5rem; /* 8px all around */
+  padding-block: 0.75rem;
+  padding-inline: 0.5rem;
 }
 
 .aolda-breadcrumb__list {
@@ -79,13 +80,13 @@
 .aolda-breadcrumb__step--variant-highlight {
   padding-inline: 1rem; /* px-4 */
   padding-block: 0.5rem; /* py-2 */
-  height: 2.5rem; /* 40px */
+  min-height: 2rem; /* min-h-8 */
   border-radius: 0.75rem;
   background-color: transparent;
 }
 
 .aolda-breadcrumb__step--variant-highlight[data-current='true'] {
-  background-color: var(--color-primary-500);
+  background-color: var(--color-primary-600);
   color: var(--color-base-white);
 }
 

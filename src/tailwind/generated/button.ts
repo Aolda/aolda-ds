@@ -4,7 +4,6 @@ export const buttonComponents = {
       'align-items': 'center',
       'justify-content': 'center',
       'gap': 'var(--btn-gap, 0)',
-      'height': 'var(--btn-height, auto)',
       'padding-inline': 'var(--btn-padding-x, 1rem)',
       'padding-block': 'var(--btn-padding-y, 0.6875rem)',
       'border-radius': 'var(--btn-radius, 0.5rem)',
@@ -41,22 +40,19 @@ export const buttonComponents = {
       '--btn-font-size': 'var(--text-title-h4)',
       '--btn-radius': '0.75rem',
       '--btn-padding-x': '1rem',
-      '--btn-padding-y': '0.75rem',
-      '--btn-height': '3rem'
+      '--btn-padding-y': '0.75rem'
     },
     '.aolda-btn--size-medium': {
       '--btn-font-size': 'var(--text-title-h5)',
       '--btn-radius': '0.5rem',
       '--btn-padding-x': '1rem',
-      '--btn-padding-y': '0.6875rem',
-      '--btn-height': '2.5rem'
+      '--btn-padding-y': '0.6875rem'
     },
     '.aolda-btn--size-small': {
       '--btn-font-size': 'var(--text-title-h6)',
       '--btn-radius': '0.5rem',
       '--btn-padding-x': '0.75rem',
-      '--btn-padding-y': '0.53125rem',
-      '--btn-height': '2rem'
+      '--btn-padding-y': '0.53125rem'
     },
     '.aolda-btn--icon-text': {
       '--btn-gap': '0.5rem'
