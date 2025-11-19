@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 1.2.0
+
+### Minor Changes
+
+- 7b1a069: fix: 텍스트 바운딩박스 높이와 웹 렌더링 높이 불일치 해결
+
 ## 1.1.0
 
 ### Minor Changes
