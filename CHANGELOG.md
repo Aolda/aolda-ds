@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 1.3.0
+
+### Minor Changes
+
+- ef62e94: feat: font weight 토큰 추가 및 컴포넌트 반영
+
 ## 1.2.0
 
 ### Minor Changes
