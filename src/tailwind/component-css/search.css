@@ -20,6 +20,7 @@
   position: relative;
   gap: 0.5rem;
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
   line-height: 1.5;
   color: var(--color-grayscale-600);
   padding-inline: 1rem;
@@ -74,6 +75,7 @@
   padding-inline: 1rem;
   padding-block: 0.5rem;
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
   line-height: 1.5;
   color: var(--color-grayscale-600);
   background: transparent;
@@ -101,6 +103,7 @@
   border: none;
   background: transparent;
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
   line-height: 1.5;
   color: var(--color-grayscale-600);
   padding-inline: 1rem;

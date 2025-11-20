@@ -12,8 +12,8 @@ export const badgeComponents = {
       'background-color': 'var(--color-primary-50)',
       'color': 'var(--color-primary-600)',
       'font-size': 'var(--text-content-c4)',
-      'line-height': '1.4',
-      'font-weight': '500'
+      'font-weight': 'var(--text-content-c4-weight)',
+      'line-height': '1.4'
     },
     '.aolda-badge__label': {
       'display': 'inline-flex',
@@ -51,7 +51,7 @@ export const badgeComponents = {
       'line-height': '1.4',
       'padding-inline': '0.25rem',
       'padding-block': '0',
-      'font-weight': '600',
+      'font-weight': 'var(--text-content-c7-weight)',
       'white-space': 'nowrap'
     },
     '.aolda-badge[data-variant=\'primary\']': {

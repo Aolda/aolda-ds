@@ -17,6 +17,7 @@
 
 .aolda-textarea__label {
   font-size: var(--text-title-h4);
+  font-weight: var(--text-title-h4-weight);
   line-height: 1.5;
   color: var(--color-base-black);
   cursor: pointer;
@@ -25,6 +26,7 @@
 
 .aolda-textarea__label--size-small {
   font-size: var(--text-title-h5);
+  font-weight: var(--text-title-h5-weight);
 }
 
 .aolda-textarea__label--required::after {
@@ -35,6 +37,7 @@
 .aolda-textarea__description,
 .aolda-textarea__message {
   font-size: var(--text-content-c7);
+  font-weight: var(--text-content-c7-weight);
   line-height: 1.5;
   color: var(--color-grayscale-600);
   margin-bottom: 0.5rem;
@@ -147,14 +150,17 @@
 
 .aolda-textarea__field--size-small {
   font-size: var(--text-content-c7);
+  font-weight: var(--text-content-c7-weight);
 }
 
 .aolda-textarea__field--size-medium {
   font-size: var(--text-content-c6);
+  font-weight: var(--text-content-c6-weight);
 }
 
 .aolda-textarea__field--size-large {
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
 }
 
 .aolda-textarea__control--state-disabled .aolda-textarea__field {

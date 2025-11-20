@@ -10,6 +10,7 @@
   padding-inline: 1.25rem; /* px-5 */
   padding-block: 0.5rem; /* py-2 */
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
   line-height: 1.5;
   color: var(--color-grayscale-500);
   background: transparent;
@@ -34,6 +35,7 @@
 .aolda-tab[data-active='true'] {
   color: var(--color-primary-600);
   font-size: var(--text-title-h4);
+  font-weight: var(--text-title-h4-weight);
 }
 
 .aolda-tab[data-variant='underline-light'] {

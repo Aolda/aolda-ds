@@ -12,12 +12,14 @@ export const labelComponents = {
     },
     '.aolda-label--size-large': {
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'border-radius': '0.75rem',
       'padding-inline': '1rem',
       'padding-block': '0.75rem'
     },
     '.aolda-label--size-small': {
       'font-size': 'var(--text-title-h5)',
+      'font-weight': 'var(--text-title-h5-weight)',
       'border-radius': '0.75rem',
       'padding-inline': '1rem',
       'padding-block': '0.4375rem'

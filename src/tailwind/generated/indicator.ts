@@ -69,12 +69,14 @@ export const indicatorComponents = {
     },
     '.aolda-indicator__description': {
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'white-space': 'nowrap'
     },
     '.aolda-indicator__title': {
       'font-size': 'var(--text-title-h3)',
+      'font-weight': 'var(--text-title-h3-weight)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'margin-top': '0.25rem',

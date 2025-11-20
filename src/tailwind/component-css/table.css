@@ -26,6 +26,7 @@
 .aolda-table__head-cell,
 .aolda-table__cell {
   font-size: var(--text-content-c4);
+  font-weight: var(--text-content-c4-weight);
   line-height: 1.5;
   border-bottom: 1px solid var(--color-grayscale-200);
   text-align: center;
@@ -109,6 +110,7 @@
   padding-top: 0.75rem; /* 12px */
   padding-inline: 0.5rem; /* 8px */
   font-size: var(--text-content-c6);
+  font-weight: var(--text-content-c6-weight);
   line-height: 1.4;
   color: var(--color-grayscale-700);
   text-align: left;

@@ -11,6 +11,7 @@ export const dropdownComponents = {
     },
     '.aolda-dropdown__label': {
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'user-select': 'none'
@@ -21,12 +22,14 @@ export const dropdownComponents = {
     },
     '.aolda-dropdown__description': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
     },
     '.aolda-dropdown__message': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
@@ -48,6 +51,7 @@ export const dropdownComponents = {
       'border': '1px solid var(--color-grayscale-300)',
       'background-color': 'var(--color-base-white)',
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'color': 'var(--color-base-black)',
       'text-align': 'left',
       'transition': 'border-color 150ms ease',
@@ -121,6 +125,7 @@ export const dropdownComponents = {
       'gap': '0.75rem',
       'padding': '0',
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'color': 'var(--color-grayscale-600)',
       'cursor': 'pointer',
       'border': 'none',

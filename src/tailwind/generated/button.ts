@@ -9,7 +9,6 @@ export const buttonComponents = {
       'padding-block': 'var(--btn-padding-y, 0.6875rem)',
       'border-radius': 'var(--btn-radius, 0.5rem)',
       'font-size': 'var(--btn-font-size, var(--text-title-h5))',
-      'font-weight': '600',
       'line-height': '1',
       'transition': 'background-color 150ms ease, color 150ms ease, border-color 150ms ease, box-shadow 150ms ease',
       'border-width': 'var(--btn-border-width, 1px)',
@@ -39,6 +38,7 @@ export const buttonComponents = {
     },
     '.aolda-btn--size-large': {
       '--btn-font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       '--btn-radius': '0.75rem',
       '--btn-padding-x': '1rem',
       '--btn-padding-y': '0.75rem',
@@ -46,6 +46,7 @@ export const buttonComponents = {
     },
     '.aolda-btn--size-medium': {
       '--btn-font-size': 'var(--text-title-h5)',
+      'font-weight': 'var(--text-title-h5-weight)',
       '--btn-radius': '0.5rem',
       '--btn-padding-x': '1rem',
       '--btn-padding-y': '0.6875rem',
@@ -53,6 +54,7 @@ export const buttonComponents = {
     },
     '.aolda-btn--size-small': {
       '--btn-font-size': 'var(--text-title-h6)',
+      'font-weight': 'var(--text-title-h6-weight)',
       '--btn-radius': '0.5rem',
       '--btn-padding-x': '0.75rem',
       '--btn-padding-y': '0.53125rem',
