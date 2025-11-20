@@ -97,6 +97,7 @@ export const checkboxComponents = {
     '.aolda-checkbox__label': {
       'cursor': 'pointer',
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'user-select': 'none'

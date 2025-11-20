@@ -55,7 +55,7 @@
   --font-family-sans: 'Noto Sans KR', system-ui, sans-serif;
   --font-family-mono: 'Fira Code', monospace;
 
-  /* Text scale: enables text-title-* and text-content-* classes */
+  /* Text scales: enables text-title-* and text-content-* classes */
   --text-title-h1: 2rem; /* 32px */
   --text-title-h2: 1.5rem; /* 24px */
   --text-title-h3: 1.25rem; /* 20px */
@@ -67,6 +67,19 @@
   --text-content-c4: 1rem; /* 16px */
   --text-content-c6: 0.75rem; /* 12px */
   --text-content-c7: 0.625rem; /* 10px */
+
+  /* Text weights */
+  --text-title-h1-weight: 700;
+  --text-title-h2-weight: 700;
+  --text-title-h3-weight: 700;
+  --text-title-h4-weight: 700;
+  --text-title-h5-weight: 700;
+  --text-title-h6-weight: 700;
+
+  --text-content-c3-weight: 400;
+  --text-content-c4-weight: 400;
+  --text-content-c6-weight: 400;
+  --text-content-c7-weight: 400;
 
   /* Base line height */
   --line-height-default: 1.5;

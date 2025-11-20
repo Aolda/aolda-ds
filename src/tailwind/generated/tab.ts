@@ -9,6 +9,7 @@ export const tabComponents = {
       'padding-inline': '1.25rem',
       'padding-block': '0.5rem',
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-500)',
       'background': 'transparent',
@@ -25,7 +26,8 @@ export const tabComponents = {
     },
     '.aolda-tab[data-active=\'true\']': {
       'color': 'var(--color-primary-600)',
-      'font-size': 'var(--text-title-h4)'
+      'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)'
     },
     '.aolda-tab[data-variant=\'underline-light\']': {
       'border-bottom-width': '1px',

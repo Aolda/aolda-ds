@@ -21,6 +21,7 @@ export const tableComponents = {
     },
     '.aolda-table__head-cell': {
       'font-size': 'var(--text-content-c4)',
+      'font-weight': '600',
       'line-height': '1.5',
       'border-bottom': '1px solid var(--color-grayscale-200)',
       'text-align': 'center',
@@ -29,7 +30,6 @@ export const tableComponents = {
       'transition': 'background-color 0.15s ease, color 0.15s ease',
       'white-space': 'nowrap',
       'min-width': '120px',
-      'font-weight': '600',
       'color': 'inherit',
       'letter-spacing': '0.01em',
       'padding-block': '0.75rem',
@@ -38,6 +38,7 @@ export const tableComponents = {
     },
     '.aolda-table__cell': {
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'line-height': '1.5',
       'border-bottom': '1px solid var(--color-grayscale-200)',
       'text-align': 'center',
@@ -103,6 +104,7 @@ export const tableComponents = {
       'padding-top': '0.75rem',
       'padding-inline': '0.5rem',
       'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)',
       'line-height': '1.4',
       'color': 'var(--color-grayscale-700)',
       'text-align': 'left'

@@ -14,13 +14,15 @@ export const textareaComponents = {
     },
     '.aolda-textarea__label': {
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'cursor': 'pointer',
       'user-select': 'none'
     },
     '.aolda-textarea__label--size-small': {
-      'font-size': 'var(--text-title-h5)'
+      'font-size': 'var(--text-title-h5)',
+      'font-weight': 'var(--text-title-h5-weight)'
     },
     '.aolda-textarea__label--required::after': {
       'content': '\' *\'',
@@ -28,12 +30,14 @@ export const textareaComponents = {
     },
     '.aolda-textarea__description': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
     },
     '.aolda-textarea__message': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
@@ -123,13 +127,16 @@ export const textareaComponents = {
       'color': 'var(--color-grayscale-600)'
     },
     '.aolda-textarea__field--size-small': {
-      'font-size': 'var(--text-content-c7)'
+      'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)'
     },
     '.aolda-textarea__field--size-medium': {
-      'font-size': 'var(--text-content-c6)'
+      'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)'
     },
     '.aolda-textarea__field--size-large': {
-      'font-size': 'var(--text-content-c4)'
+      'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)'
     },
     '.aolda-textarea__control--state-disabled .aolda-textarea__field': {
       'color': 'var(--color-grayscale-400)'

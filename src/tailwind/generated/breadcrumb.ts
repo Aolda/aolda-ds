@@ -39,6 +39,7 @@ export const breadcrumbComponents = {
       'min-width': '3rem',
       'height': '1.5rem',
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1',
       'border-radius': '0.5rem',
       'transition': 'color 150ms ease, background-color 150ms ease, border-color 150ms ease',

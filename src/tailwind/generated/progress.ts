@@ -15,12 +15,13 @@ export const progressComponents = {
     },
     '.aolda-progress__label': {
       'font-size': 'var(--text-title-h5)',
-      'font-weight': '600',
+      'font-weight': 'var(--text-title-h5-weight)',
       'line-height': '1.4',
       'color': 'var(--color-base-black)'
     },
     '.aolda-progress__value': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.4',
       'font-variant-numeric': 'tabular-nums',
       'color': 'var(--color-base-black)'

@@ -14,25 +14,29 @@ export const inputComponents = {
     },
     '.aolda-input__label': {
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1.5',
       'color': 'var(--color-base-black)',
       'cursor': 'pointer',
       'user-select': 'none'
     },
     '.aolda-input__label--size-small': {
-      'font-size': 'var(--text-title-h5)'
+      'font-size': 'var(--text-title-h5)',
+      'font-weight': 'var(--text-title-h5-weight)'
     },
     '.aolda-input__required': {
       'color': 'var(--color-status-negative)'
     },
     '.aolda-input__description': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
     },
     '.aolda-input__message': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
@@ -85,16 +89,19 @@ export const inputComponents = {
     },
     '.aolda-input__field--size-small': {
       'font-size': 'var(--text-content-c7)',
+      'font-weight': 'var(--text-content-c7-weight)',
       'padding-inline': '0.75rem',
       'padding-block': '0.5rem'
     },
     '.aolda-input__field--size-medium': {
       'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)',
       'padding-inline': '0.90625rem',
       'padding-block': '0.6875rem'
     },
     '.aolda-input__field--size-large': {
       'font-size': 'var(--text-content-c4)',
+      'font-weight': 'var(--text-content-c4-weight)',
       'padding-inline': '1rem',
       'padding-block': '0.75rem'
     },

@@ -52,6 +52,7 @@ export const radioComponents = {
       'align-items': 'center',
       'height': '1.5rem',
       'font-size': 'var(--text-title-h4)',
+      'font-weight': 'var(--text-title-h4-weight)',
       'line-height': '1',
       'color': 'var(--color-base-black)',
       'cursor': 'pointer',
