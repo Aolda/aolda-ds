@@ -97,7 +97,13 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {description && (
-          <p id={`${inputId}-description`} className="aolda-input__description">
+          <p
+            id={`${inputId}-description`}
+            className={cn(
+              'aolda-input__description',
+              computedSize === 'large' && 'aolda-input__description--size-large',
+            )}
+          >
             {description}
           </p>
         )}

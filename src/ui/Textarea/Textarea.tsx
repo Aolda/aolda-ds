@@ -86,7 +86,13 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
 
         {description && (
-          <p id={`${textareaId}-description`} className="aolda-textarea__description">
+          <p
+            id={`${textareaId}-description`}
+            className={cn(
+              'aolda-textarea__description',
+              computedSize === 'large' && 'aolda-textarea__description--size-large',
+            )}
+          >
             {description}
           </p>
         )}

@@ -45,6 +45,10 @@ export const textareaComponents = {
       'color': 'var(--color-grayscale-600)',
       'margin-bottom': '0.5rem'
     },
+    '.aolda-textarea__description--size-large': {
+      'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)'
+    },
     '.aolda-textarea__message[data-variant=\'error\']': {
       'color': 'var(--color-status-negative)',
       'margin-top': '0.5rem'
