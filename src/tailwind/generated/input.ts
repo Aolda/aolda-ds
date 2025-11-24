@@ -21,8 +21,8 @@ export const inputComponents = {
       'width': '100%',
       '--aolda-input-min-width': '0'
     },
-    '.aolda-input--width-auto': {
-      'width': 'auto'
+    '.aolda-input--width-default': {
+      'width': 'var(--aolda-input-min-width)'
     },
     '.aolda-input__label-row': {
       'display': 'inline-flex',
