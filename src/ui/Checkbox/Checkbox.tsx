@@ -47,7 +47,16 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
             data-disabled={isDisabled ? 'true' : 'false'}
           >
             <span className="aolda-checkbox__icon" data-state={iconState} aria-hidden="true">
-              <Icon name="check" size={16} className="aolda-checkbox__icon-check" />
+              <Icon
+                name="checkbox-unfilled"
+                size={24}
+                className="aolda-checkbox__graphic aolda-checkbox__graphic--unfilled"
+              />
+              <Icon
+                name="checkbox-filled"
+                size={24}
+                className="aolda-checkbox__graphic aolda-checkbox__graphic--filled"
+              />
               <span className="aolda-checkbox__indicator" />
             </span>
           </label>
