@@ -1,16 +1,38 @@
 export const textareaComponents = {
     '.aolda-textarea': {
       'display': 'inline-flex',
-      'flex-direction': 'column'
+      'flex-direction': 'column',
+      'align-items': 'flex-start',
+      '--aolda-textarea-min-width': '0',
+      'width': 'auto',
+      'min-width': 'var(--aolda-textarea-min-width)',
+      'max-width': '100%'
+    },
+    '.aolda-textarea--size-small': {
+      '--aolda-textarea-min-width': '22.5rem'
+    },
+    '.aolda-textarea--size-medium': {
+      '--aolda-textarea-min-width': '30rem'
+    },
+    '.aolda-textarea--size-large': {
+      '--aolda-textarea-min-width': '37.5rem'
     },
     '.aolda-textarea--width-full': {
-      'width': '100%'
+      'width': '100%',
+      '--aolda-textarea-min-width': '0'
+    },
+    '.aolda-textarea--width-auto': {
+      'width': 'auto'
     },
     '.aolda-textarea__label-row': {
       'display': 'inline-flex',
       'align-items': 'center',
       'gap': '0.25rem',
-      'margin-bottom': '0.25rem'
+      'margin-bottom': '0.25rem',
+      'width': '100%'
+    },
+    '.aolda-textarea__label-row--no-description': {
+      'margin-bottom': '0.5rem'
     },
     '.aolda-textarea__label': {
       'font-size': 'var(--text-title-h4)',
@@ -33,14 +55,26 @@ export const textareaComponents = {
       'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.5rem'
+      'margin-bottom': '0.5rem',
+      'width': '100%',
+      'max-width': '100%',
+      'overflow-wrap': 'break-word',
+      'contain': 'inline-size'
     },
     '.aolda-textarea__message': {
       'font-size': 'var(--text-content-c7)',
       'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.5rem'
+      'margin-bottom': '0.5rem',
+      'width': '100%',
+      'max-width': '100%',
+      'overflow-wrap': 'break-word',
+      'contain': 'inline-size'
+    },
+    '.aolda-textarea__description--size-large': {
+      'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)'
     },
     '.aolda-textarea__message[data-variant=\'error\']': {
       'color': 'var(--color-status-negative)',
@@ -53,6 +87,7 @@ export const textareaComponents = {
     '.aolda-textarea__control': {
       'position': 'relative',
       'display': 'inline-flex',
+      'width': '100%',
       'border-radius': '0.75rem',
       'border-width': '1px',
       'border-style': 'solid',
@@ -61,28 +96,19 @@ export const textareaComponents = {
       'transition': 'border-color 150ms ease, background-color 150ms ease, color 150ms ease, box-shadow 150ms ease'
     },
     '.aolda-textarea__control--size-small': {
-      'width': '22.5rem',
       'min-height': '4.5rem',
       'padding-inline': '0.75rem',
       'padding-block': '0.5rem'
     },
     '.aolda-textarea__control--size-medium': {
-      'width': '30rem',
       'min-height': '6rem',
       'padding-inline': '0.90625rem',
       'padding-block': '0.5rem'
     },
     '.aolda-textarea__control--size-large': {
-      'width': '37.5rem',
       'min-height': '9rem',
       'padding-inline': '1rem',
       'padding-block': '0.75rem'
-    },
-    '.aolda-textarea__control--width-full': {
-      'width': '100%'
-    },
-    '.aolda-textarea__control--width-auto': {
-      'width': 'auto'
     },
     '.aolda-textarea__control--state-default': {
       'border-color': 'var(--color-grayscale-300)',
