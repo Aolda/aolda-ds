@@ -34,7 +34,7 @@ export interface InputProps
   icon?: React.ReactNode;
   iconInteractive?: boolean;
   button?: React.ReactNode;
-  width?: 'auto' | 'full' | 'default';
+  width?: 'auto' | 'full';
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -63,7 +63,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const computedState = disabled ? 'disabled' : error ? 'error' : success ? 'success' : (state ?? 'default');
 
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? 'default';
+    const computedWidth = width ?? 'auto';
     const hasDescription = Boolean(description);
 
     const iconPadding = icon
@@ -83,7 +83,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       .join(' ');
 
     return (
-      <div className={cn('aolda-input', computedWidth === 'full' && 'aolda-input--width-full')}>
+      <div
+        className={cn(
+          'aolda-input',
+          `aolda-input--size-${computedSize}`,
+          computedWidth === 'full' && 'aolda-input--width-full',
+          computedWidth === 'auto' && 'aolda-input--width-auto',
+        )}
+      >
         {label && (
           <div className={cn('aolda-input__label-row', !hasDescription && 'aolda-input__label-row--no-description')}>
             <label
@@ -108,14 +115,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </p>
         )}
 
-        <div
-          className={cn(
-            'aolda-input__control',
-            computedWidth === 'default' && `aolda-input__control--size-${computedSize}`,
-            computedWidth === 'full' && 'aolda-input__control--width-full',
-            computedWidth === 'auto' && 'aolda-input__control--width-auto',
-          )}
-        >
+        <div className="aolda-input__control">
           <input
             id={inputId}
             ref={ref}
