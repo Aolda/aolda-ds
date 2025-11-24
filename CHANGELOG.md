@@ -1,5 +1,11 @@
 # @aolda/ui
 
+## 2.1.0
+
+### Minor Changes
+
+- 7f6d0d7: fix: Input/Textarea 디폴트 옵션일 경우 부모 너비 반영하지 않도록 수정
+
 ## 2.0.0
 
 ### Major Changes
