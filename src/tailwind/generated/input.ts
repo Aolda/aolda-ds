@@ -1,16 +1,38 @@
 export const inputComponents = {
     '.aolda-input': {
       'display': 'inline-flex',
-      'flex-direction': 'column'
+      'flex-direction': 'column',
+      'align-items': 'flex-start',
+      '--aolda-input-min-width': '0',
+      'width': 'auto',
+      'min-width': 'var(--aolda-input-min-width)',
+      'max-width': '100%'
+    },
+    '.aolda-input--size-small': {
+      '--aolda-input-min-width': '240px'
+    },
+    '.aolda-input--size-medium': {
+      '--aolda-input-min-width': '320px'
+    },
+    '.aolda-input--size-large': {
+      '--aolda-input-min-width': '400px'
     },
     '.aolda-input--width-full': {
-      'width': '100%'
+      'width': '100%',
+      '--aolda-input-min-width': '0'
+    },
+    '.aolda-input--width-auto': {
+      'width': 'auto'
     },
     '.aolda-input__label-row': {
       'display': 'inline-flex',
       'align-items': 'center',
       'gap': '0.25rem',
-      'margin-bottom': '0.25rem'
+      'margin-bottom': '0.25rem',
+      'width': '100%'
+    },
+    '.aolda-input__label-row--no-description': {
+      'margin-bottom': '0.5rem'
     },
     '.aolda-input__label': {
       'font-size': 'var(--text-title-h4)',
@@ -32,14 +54,26 @@ export const inputComponents = {
       'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.5rem'
+      'margin-bottom': '0.5rem',
+      'width': '100%',
+      'max-width': '100%',
+      'overflow-wrap': 'break-word',
+      'contain': 'inline-size'
     },
     '.aolda-input__message': {
       'font-size': 'var(--text-content-c7)',
       'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.5rem'
+      'margin-bottom': '0.5rem',
+      'width': '100%',
+      'max-width': '100%',
+      'overflow-wrap': 'break-word',
+      'contain': 'inline-size'
+    },
+    '.aolda-input__description--size-large': {
+      'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)'
     },
     '.aolda-input__message[data-variant=\'error\']': {
       'color': 'var(--color-status-negative)',
@@ -52,26 +86,7 @@ export const inputComponents = {
     '.aolda-input__control': {
       'position': 'relative',
       'display': 'inline-flex',
-      'width': 'auto'
-    },
-    '.aolda-input__control--size-small': {
-      'width': 'clamp(240px, 100%, 300px)'
-    },
-    '.aolda-input__control--size-medium': {
-      'width': 'clamp(320px, 100%, 400px)'
-    },
-    '.aolda-input__control--size-large': {
-      'width': 'clamp(400px, 100%, 500px)'
-    },
-    '.aolda-input__control--width-full': {
-      'width': '100%',
-      'min-width': 'unset',
-      'max-width': 'unset'
-    },
-    '.aolda-input__control--width-auto': {
-      'width': 'auto',
-      'min-width': 'unset',
-      'max-width': 'unset'
+      'width': '100%'
     },
     '.aolda-input__field': {
       'width': '100%',

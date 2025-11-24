@@ -24,7 +24,7 @@ export interface TextareaProps
   error?: string;
   success?: string;
   required?: boolean;
-  width?: 'auto' | 'full' | 'default';
+  width?: 'auto' | 'full';
   state?: 'default' | 'error' | 'success' | 'disabled';
 }
 
@@ -53,7 +53,8 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ? 'success'
           : (state ?? 'default');
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? 'default';
+    const computedWidth = width ?? 'auto';
+    const hasDescription = Boolean(description);
 
     const controlStateClass = controlStateClasses[computedState];
 
@@ -66,9 +67,18 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
       .join(' ');
 
     return (
-      <div className={cn('aolda-textarea', computedWidth === 'full' && 'aolda-textarea--width-full')}>
+      <div
+        className={cn(
+          'aolda-textarea',
+          `aolda-textarea--size-${computedSize}`,
+          computedWidth === 'full' && 'aolda-textarea--width-full',
+          computedWidth === 'auto' && 'aolda-textarea--width-auto',
+        )}
+      >
         {label && (
-          <div className="aolda-textarea__label-row">
+          <div
+            className={cn('aolda-textarea__label-row', !hasDescription && 'aolda-textarea__label-row--no-description')}
+          >
             <label
               htmlFor={textareaId}
               className={cn(
@@ -83,19 +93,19 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         )}
 
         {description && (
-          <p id={`${textareaId}-description`} className="aolda-textarea__description">
+          <p
+            id={`${textareaId}-description`}
+            className={cn(
+              'aolda-textarea__description',
+              computedSize === 'large' && 'aolda-textarea__description--size-large',
+            )}
+          >
             {description}
           </p>
         )}
 
         <div
-          className={cn(
-            'aolda-textarea__control',
-            controlStateClass,
-            `aolda-textarea__control--size-${computedSize}`,
-            computedWidth === 'full' && 'aolda-textarea__control--width-full',
-            computedWidth === 'auto' && 'aolda-textarea__control--width-auto',
-          )}
+          className={cn('aolda-textarea__control', controlStateClass, `aolda-textarea__control--size-${computedSize}`)}
         >
           <textarea
             id={textareaId}

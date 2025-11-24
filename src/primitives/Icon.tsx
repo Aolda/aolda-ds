@@ -10,6 +10,8 @@ import {
   MinusBox,
   More,
   LoadingSpinner,
+  CheckBoxFiiled,
+  CheckBoxUnfiiled,
 } from '../icons';
 
 const registry = {
@@ -19,6 +21,8 @@ const registry = {
   'chevron-down': ChevronDown,
   search: SearchIcon,
   check: Check,
+  'checkbox-filled': CheckBoxFiiled,
+  'checkbox-unfilled': CheckBoxUnfiiled,
   'minus-box': MinusBox,
   more: More,
   'loading-spinner': LoadingSpinner,

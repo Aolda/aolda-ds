@@ -17,68 +17,52 @@ export const checkboxComponents = {
       'width': '1.5rem',
       'height': '1.5rem',
       'border-radius': '0.5rem',
-      'border-width': '2px',
-      'border-style': 'solid',
-      'border-color': 'var(--color-grayscale-600)',
-      'background-color': 'var(--color-base-white)',
-      'transition': 'background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease',
+      'color': 'var(--color-grayscale-600)',
+      'transition': 'color 150ms ease, opacity 150ms ease',
       'cursor': 'pointer'
     },
     '.aolda-checkbox-control:focus-visible': {
       'outline': '2px solid transparent'
     },
     '.aolda-checkbox-control[data-state=\'checked\']': {
-      'background-color': 'var(--color-base-black)',
-      'border-color': 'transparent',
-      'color': 'var(--color-base-white)'
+      'color': 'var(--color-base-black)'
     },
     '.aolda-checkbox-control[data-state=\'indeterminate\']': {
-      'background-color': 'var(--color-base-black)',
-      'border-color': 'transparent',
-      'color': 'var(--color-base-white)'
+      'color': 'var(--color-base-black)'
     },
     '.aolda-checkbox-control--tone-primary[data-state=\'checked\']': {
-      'background-color': 'var(--color-primary-600)',
-      'border-color': 'transparent',
-      'color': 'var(--color-base-white)'
+      'color': 'var(--color-primary-600)'
     },
     '.aolda-checkbox-control--tone-primary[data-state=\'indeterminate\']': {
-      'background-color': 'var(--color-primary-600)',
-      'border-color': 'transparent',
-      'color': 'var(--color-base-white)'
+      'color': 'var(--color-primary-600)'
     },
     '.aolda-checkbox-control[data-disabled=\'true\']': {
       'opacity': '0.5',
       'cursor': 'not-allowed'
     },
-    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'checked\']': {
-      'background-color': 'var(--color-grayscale-400)',
-      'border-color': 'transparent'
-    },
-    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'indeterminate\']': {
-      'background-color': 'var(--color-grayscale-400)',
-      'border-color': 'transparent'
-    },
-    '.aolda-checkbox-control[data-disabled=\'true\'][data-state=\'unchecked\']': {
-      'border-color': 'var(--color-grayscale-400)',
-      'background-color': 'var(--color-base-white)'
-    },
     '.aolda-checkbox__icon': {
       'display': 'inline-flex',
       'align-items': 'center',
       'justify-content': 'center',
-      'width': '1rem',
-      'height': '1rem',
+      'width': '1.5rem',
+      'height': '1.5rem',
       'color': 'currentColor',
       'position': 'relative'
     },
-    '.aolda-checkbox__icon-check': {
-      'display': 'block',
+    '.aolda-checkbox__graphic': {
+      'position': 'absolute',
+      'inset': '0',
       'opacity': '0',
       'transition': 'opacity 150ms ease'
     },
-    '.aolda-checkbox__icon[data-state=\'checked\'] .aolda-checkbox__icon-check': {
+    '.aolda-checkbox__graphic--unfilled': {
       'opacity': '1'
+    },
+    '.aolda-checkbox__icon[data-state=\'checked\'] .aolda-checkbox__graphic--filled': {
+      'opacity': '1'
+    },
+    '.aolda-checkbox__icon[data-state=\'checked\'] .aolda-checkbox__graphic--unfilled': {
+      'opacity': '0'
     },
     '.aolda-checkbox__indicator': {
       'display': 'block',

@@ -34,7 +34,7 @@ export interface InputProps
   icon?: React.ReactNode;
   iconInteractive?: boolean;
   button?: React.ReactNode;
-  width?: 'auto' | 'full' | 'default';
+  width?: 'auto' | 'full';
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -63,7 +63,8 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const computedState = disabled ? 'disabled' : error ? 'error' : success ? 'success' : (state ?? 'default');
 
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? 'default';
+    const computedWidth = width ?? 'auto';
+    const hasDescription = Boolean(description);
 
     const iconPadding = icon
       ? computedSize === 'small'
@@ -82,9 +83,16 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       .join(' ');
 
     return (
-      <div className={cn('aolda-input', computedWidth === 'full' && 'aolda-input--width-full')}>
+      <div
+        className={cn(
+          'aolda-input',
+          `aolda-input--size-${computedSize}`,
+          computedWidth === 'full' && 'aolda-input--width-full',
+          computedWidth === 'auto' && 'aolda-input--width-auto',
+        )}
+      >
         {label && (
-          <div className="aolda-input__label-row">
+          <div className={cn('aolda-input__label-row', !hasDescription && 'aolda-input__label-row--no-description')}>
             <label
               htmlFor={inputId}
               className={cn('aolda-input__label', computedSize === 'small' && 'aolda-input__label--size-small')}
@@ -96,19 +104,18 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         )}
 
         {description && (
-          <p id={`${inputId}-description`} className="aolda-input__description">
+          <p
+            id={`${inputId}-description`}
+            className={cn(
+              'aolda-input__description',
+              computedSize === 'large' && 'aolda-input__description--size-large',
+            )}
+          >
             {description}
           </p>
         )}
 
-        <div
-          className={cn(
-            'aolda-input__control',
-            computedWidth === 'default' && `aolda-input__control--size-${computedSize}`,
-            computedWidth === 'full' && 'aolda-input__control--width-full',
-            computedWidth === 'auto' && 'aolda-input__control--width-auto',
-          )}
-        >
+        <div className="aolda-input__control">
           <input
             id={inputId}
             ref={ref}
