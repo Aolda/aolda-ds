@@ -12,7 +12,6 @@ const meta = {
     placeholder: 'Placeholder',
     description: 'Helper text',
     required: true,
-    width: 'default',
     size: 'medium',
   },
   argTypes: {
