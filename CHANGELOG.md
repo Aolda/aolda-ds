@@ -1,5 +1,15 @@
 # @aolda/ui
 
+## 2.0.0
+
+### Major Changes
+
+- 64bc525: fix: input/textarea width를 auto/full로 단순화 및 스타일 수정
+
+### Minor Changes
+
+- 64bc525: fix: 체크박스 스타일 수정
+
 ## 1.3.0
 
 ### Minor Changes
