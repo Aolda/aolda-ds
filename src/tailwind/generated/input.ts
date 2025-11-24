@@ -12,6 +12,9 @@ export const inputComponents = {
       'gap': '0.25rem',
       'margin-bottom': '0.25rem'
     },
+    '.aolda-input__label-row--no-description': {
+      'margin-bottom': '0.5rem'
+    },
     '.aolda-input__label': {
       'font-size': 'var(--text-title-h4)',
       'font-weight': 'var(--text-title-h4-weight)',

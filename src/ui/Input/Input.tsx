@@ -64,6 +64,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
 
     const computedSize = size ?? 'medium';
     const computedWidth = width ?? 'default';
+    const hasDescription = Boolean(description);
 
     const iconPadding = icon
       ? computedSize === 'small'
@@ -84,7 +85,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className={cn('aolda-input', computedWidth === 'full' && 'aolda-input--width-full')}>
         {label && (
-          <div className="aolda-input__label-row">
+          <div className={cn('aolda-input__label-row', !hasDescription && 'aolda-input__label-row--no-description')}>
             <label
               htmlFor={inputId}
               className={cn('aolda-input__label', computedSize === 'small' && 'aolda-input__label--size-small')}

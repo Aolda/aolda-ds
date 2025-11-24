@@ -54,6 +54,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           : (state ?? 'default');
     const computedSize = size ?? 'medium';
     const computedWidth = width ?? 'default';
+    const hasDescription = Boolean(description);
 
     const controlStateClass = controlStateClasses[computedState];
 
@@ -68,7 +69,9 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className={cn('aolda-textarea', computedWidth === 'full' && 'aolda-textarea--width-full')}>
         {label && (
-          <div className="aolda-textarea__label-row">
+          <div
+            className={cn('aolda-textarea__label-row', !hasDescription && 'aolda-textarea__label-row--no-description')}
+          >
             <label
               htmlFor={textareaId}
               className={cn(
