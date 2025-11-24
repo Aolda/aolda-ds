@@ -23,7 +23,7 @@ const meta = {
     },
     width: {
       control: 'inline-radio',
-      options: ['auto', 'default', 'full'],
+      options: ['default', 'full'],
     },
     state: {
       control: 'radio',

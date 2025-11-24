@@ -21,8 +21,8 @@ export const textareaComponents = {
       'width': '100%',
       '--aolda-textarea-min-width': '0'
     },
-    '.aolda-textarea--width-auto': {
-      'width': 'auto'
+    '.aolda-textarea--width-default': {
+      'width': 'var(--aolda-textarea-min-width)'
     },
     '.aolda-textarea__label-row': {
       'display': 'inline-flex',

@@ -34,7 +34,7 @@ export interface InputProps
   icon?: React.ReactNode;
   iconInteractive?: boolean;
   button?: React.ReactNode;
-  width?: 'auto' | 'full';
+  width?: 'default' | 'full';
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -63,7 +63,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const computedState = disabled ? 'disabled' : error ? 'error' : success ? 'success' : (state ?? 'default');
 
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? 'auto';
+    const computedWidth = width ?? 'default';
     const hasDescription = Boolean(description);
 
     const iconPadding = icon
@@ -88,7 +88,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           'aolda-input',
           `aolda-input--size-${computedSize}`,
           computedWidth === 'full' && 'aolda-input--width-full',
-          computedWidth === 'auto' && 'aolda-input--width-auto',
+          computedWidth === 'default' && 'aolda-input--width-default',
         )}
       >
         {label && (

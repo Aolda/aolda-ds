@@ -24,7 +24,7 @@ export interface TextareaProps
   error?: string;
   success?: string;
   required?: boolean;
-  width?: 'auto' | 'full';
+  width?: 'default' | 'full';
   state?: 'default' | 'error' | 'success' | 'disabled';
 }
 
@@ -53,7 +53,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           ? 'success'
           : (state ?? 'default');
     const computedSize = size ?? 'medium';
-    const computedWidth = width ?? 'auto';
+    const computedWidth = width ?? 'default';
     const hasDescription = Boolean(description);
 
     const controlStateClass = controlStateClasses[computedState];
@@ -72,7 +72,7 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           'aolda-textarea',
           `aolda-textarea--size-${computedSize}`,
           computedWidth === 'full' && 'aolda-textarea--width-full',
-          computedWidth === 'auto' && 'aolda-textarea--width-auto',
+          computedWidth === 'default' && 'aolda-textarea--width-default',
         )}
       >
         {label && (
