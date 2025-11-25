@@ -13,6 +13,7 @@ const meta = {
     description: 'Helper text',
     required: true,
     size: 'medium',
+    reserveMessageSpace: true,
   },
   argTypes: {
     size: {
@@ -26,6 +27,9 @@ const meta = {
     state: {
       control: 'radio',
       options: ['default', 'error', 'success', 'disabled'],
+    },
+    reserveMessageSpace: {
+      control: 'boolean',
     },
   },
 } satisfies Meta<typeof Input>;

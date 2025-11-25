@@ -72,9 +72,19 @@
   max-width: 100%;
   overflow-wrap: break-word;
   contain: inline-size;
+  white-space: nowrap;
+}
+
+.aolda-textarea__message {
+  margin-bottom: 0;
 }
 
 .aolda-textarea__description--size-large {
+  font-size: var(--text-content-c6);
+  font-weight: var(--text-content-c6-weight);
+}
+
+.aolda-textarea__message--size-large {
   font-size: var(--text-content-c6);
   font-weight: var(--text-content-c6-weight);
 }
@@ -86,6 +96,11 @@
 
 .aolda-textarea__message[data-variant='success'] {
   color: var(--color-status-positive);
+  margin-top: 0.5rem;
+}
+
+.aolda-textarea__message[data-reserved='true'] {
+  visibility: hidden;
   margin-top: 0.5rem;
 }
 

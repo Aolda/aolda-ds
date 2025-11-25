@@ -26,6 +26,7 @@ export interface TextareaProps
   required?: boolean;
   width?: 'default' | 'full';
   state?: 'default' | 'error' | 'success' | 'disabled';
+  reserveMessageSpace?: boolean;
 }
 
 type TextareaState = 'default' | 'error' | 'success' | 'disabled';
@@ -39,7 +40,21 @@ const controlStateClasses: Record<TextareaState, string> = {
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   (
-    { className, size = 'medium', width, state, label, description, error, success, required, id, disabled, ...props },
+    {
+      className,
+      size = 'medium',
+      width,
+      state,
+      label,
+      description,
+      error,
+      success,
+      required,
+      id,
+      disabled,
+      reserveMessageSpace = true,
+      ...props
+    },
     ref,
   ) => {
     const generatedId = useId();
@@ -119,14 +134,32 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
         </div>
 
         {error && (
-          <p id={`${textareaId}-error`} className="aolda-textarea__message" data-variant="error">
+          <p
+            id={`${textareaId}-error`}
+            className={cn('aolda-textarea__message', computedSize === 'large' && 'aolda-textarea__message--size-large')}
+            data-variant="error"
+          >
             {error}
           </p>
         )}
 
         {success && !error && (
-          <p id={`${textareaId}-success`} className="aolda-textarea__message" data-variant="success">
+          <p
+            id={`${textareaId}-success`}
+            className={cn('aolda-textarea__message', computedSize === 'large' && 'aolda-textarea__message--size-large')}
+            data-variant="success"
+          >
             {success}
+          </p>
+        )}
+
+        {reserveMessageSpace && !error && !success && (
+          <p
+            className={cn('aolda-textarea__message', computedSize === 'large' && 'aolda-textarea__message--size-large')}
+            data-reserved="true"
+            aria-hidden
+          >
+            {'\u00A0'}
           </p>
         )}
       </div>
