@@ -35,6 +35,7 @@ export interface InputProps
   iconInteractive?: boolean;
   button?: React.ReactNode;
   width?: 'default' | 'full';
+  reserveMessageSpace?: boolean;
 }
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
@@ -53,6 +54,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
       iconInteractive = false,
       id,
       disabled,
+      reserveMessageSpace = true,
       ...props
     },
     ref,
@@ -143,14 +145,32 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         </div>
 
         {error && (
-          <p id={`${inputId}-error`} className="aolda-input__message" data-variant="error">
+          <p
+            id={`${inputId}-error`}
+            className={cn('aolda-input__message', computedSize === 'large' && 'aolda-input__message--size-large')}
+            data-variant="error"
+          >
             {error}
           </p>
         )}
 
         {success && !error && (
-          <p id={`${inputId}-success`} className="aolda-input__message" data-variant="success">
+          <p
+            id={`${inputId}-success`}
+            className={cn('aolda-input__message', computedSize === 'large' && 'aolda-input__message--size-large')}
+            data-variant="success"
+          >
             {success}
+          </p>
+        )}
+
+        {reserveMessageSpace && !error && !success && (
+          <p
+            className={cn('aolda-input__message', computedSize === 'large' && 'aolda-input__message--size-large')}
+            data-reserved="true"
+            aria-hidden
+          >
+            {'\u00A0'}
           </p>
         )}
       </div>

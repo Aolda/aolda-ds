@@ -59,20 +59,26 @@ export const textareaComponents = {
       'width': '100%',
       'max-width': '100%',
       'overflow-wrap': 'break-word',
-      'contain': 'inline-size'
+      'contain': 'inline-size',
+      'white-space': 'nowrap'
     },
     '.aolda-textarea__message': {
       'font-size': 'var(--text-content-c7)',
       'font-weight': 'var(--text-content-c7-weight)',
       'line-height': '1.5',
       'color': 'var(--color-grayscale-600)',
-      'margin-bottom': '0.5rem',
+      'margin-bottom': '0',
       'width': '100%',
       'max-width': '100%',
       'overflow-wrap': 'break-word',
-      'contain': 'inline-size'
+      'contain': 'inline-size',
+      'white-space': 'nowrap'
     },
     '.aolda-textarea__description--size-large': {
+      'font-size': 'var(--text-content-c6)',
+      'font-weight': 'var(--text-content-c6-weight)'
+    },
+    '.aolda-textarea__message--size-large': {
       'font-size': 'var(--text-content-c6)',
       'font-weight': 'var(--text-content-c6-weight)'
     },
@@ -82,6 +88,10 @@ export const textareaComponents = {
     },
     '.aolda-textarea__message[data-variant=\'success\']': {
       'color': 'var(--color-status-positive)',
+      'margin-top': '0.5rem'
+    },
+    '.aolda-textarea__message[data-reserved=\'true\']': {
+      'visibility': 'hidden',
       'margin-top': '0.5rem'
     },
     '.aolda-textarea__control': {

@@ -15,6 +15,7 @@ const meta = {
     size: 'medium',
     width: 'default',
     state: 'default',
+    reserveMessageSpace: true,
   },
   argTypes: {
     size: {
@@ -28,6 +29,9 @@ const meta = {
     state: {
       control: 'radio',
       options: ['default', 'error', 'success', 'disabled'],
+    },
+    reserveMessageSpace: {
+      control: 'boolean',
     },
   },
 } satisfies Meta<typeof Textarea>;
