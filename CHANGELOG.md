@@ -1,5 +1,15 @@
 # @aolda/ui
 
+## 2.2.0
+
+### Minor Changes
+
+- fa72c4c: fix: Input/Textarea 영역 미리 확보할수 있도록 수정
+
+### Patch Changes
+
+- fa72c4c: fix: 인풋/텍스트에어리어 메시지 타이포를 large 사이즈에 맞게 조정
+
 ## 2.1.0
 
 ### Minor Changes
